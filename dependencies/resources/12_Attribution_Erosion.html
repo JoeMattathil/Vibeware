@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>12. Attribution Erosion Engine</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          12. Attribution Erosion Engine
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#f44747] hover:bg-[#f44747]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Recalibrate attribution
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#f44747] uppercase"
+              >VISUALISATION 12</span
+            >
+            <h2
+              class="text-5xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              ATTRIBUTION EROSION
+            </h2>
+            <p
+              class="text-xl font-medium text-[#9d9d9d] leading-relaxed mb-6 font-mono"
+            >
+              Offensive AI systematically filters local metadata indicators
+              (such as compiler variables or system paths). Watch the analyst
+              confidence meter drop as indicators dissolve.
+            </p>
+            <!-- Confidence Meter -->
+            <div
+              class="p-4 bg-[#1e1e1e] border border-[#f44747]/30 rounded text-center"
+            >
+              <span
+                class="text-lg font-medium font-mono text-white tracking-widest block mb-1"
+                >FORENSIC ATTRIBUTION CONFIDENCE</span
+              >
+              <span
+                id="meter-score"
+                class="text-5xl font-black font-mono text-[#f44747] block mt-1 animate-pulse"
+                >95%</span
+              >
+              <span
+                id="meter-level"
+                class="text-[10px] font-mono text-[#f44747] font-bold tracking-widest block mt-1 uppercase"
+                >EXCELLENT EVIDENCE BASE</span
+              >
+            </div>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[100px] flex items-center font-bold"
+          >
+            Toggle indicators inside the right column to filter metadata
+            footprint layers.
+          </div>
+        </div>
+
+        <!-- Right Panel - Interactive Checklist / Indicators Column -->
+        <div class="lg:w-2/3 flex flex-col gap-3 relative justify-center">
+          <!-- Indicator 1 -->
+          <div
+            class="p-4 border-2 border-[#ce9178] bg-[#1e1e1e] rounded flex items-center justify-between cursor-pointer ind-box"
+            data-id="0"
+          >
+            <div class="flex-grow">
+              <h4
+                class="text-lg font-medium font-bold text-white font-mono uppercase"
+              >
+                1. Authoring Code style
+              </h4>
+              <p class="text-lg font-medium text-[#9d9d9d] font-mono mt-1">
+                Unique spacing, signature comments, helper definitions
+              </p>
+            </div>
+            <button
+              class="px-3 py-1 font-mono text-sm font-bold bg-[#ce9178]/20 text-[#ce9178] border border-[#ce9178]/40 rounded btn-toggle uppercase"
+            >
+              Filter with AI
+            </button>
+          </div>
+
+          <!-- Indicator 2 -->
+          <div
+            class="p-4 border-2 border-[#4fc1ff] bg-[#1e1e1e] rounded flex items-center justify-between cursor-pointer ind-box"
+            data-id="1"
+          >
+            <div class="flex-grow">
+              <h4
+                class="text-lg font-medium font-bold text-white font-mono uppercase"
+              >
+                2. Deployment Infrastructure
+              </h4>
+              <p class="text-lg font-medium text-[#9d9d9d] font-mono mt-1">
+                Direct IP routing hosts, custom local socket hooks
+              </p>
+            </div>
+            <button
+              class="px-3 py-1 font-mono text-sm font-bold bg-[#4fc1ff]/20 text-[#4fc1ff] border border-[#4fc1ff]/40 rounded btn-toggle uppercase"
+            >
+              Filter with AI
+            </button>
+          </div>
+
+          <!-- Indicator 3 -->
+          <div
+            class="p-4 border-2 border-[#4ec9b0] bg-[#1e1e1e] rounded flex items-center justify-between cursor-pointer ind-box"
+            data-id="2"
+          >
+            <div class="flex-grow">
+              <h4
+                class="text-lg font-medium font-bold text-white font-mono uppercase"
+              >
+                3. Compiler Artefacts
+              </h4>
+              <p class="text-lg font-medium text-[#9d9d9d] font-mono mt-1">
+                Unique directory string offsets, local environment tags
+              </p>
+            </div>
+            <button
+              class="px-3 py-1 font-mono text-sm font-bold bg-[#4ec9b0]/20 text-[#4ec9b0] border border-[#4ec9b0]/40 rounded btn-toggle uppercase"
+            >
+              Filter with AI
+            </button>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script {type:module}>
+      const indicatorDetails = [
+        {
+          title: "Code Style Filtered",
+          scoreDecrease: 20,
+          desc: "Symmetric variable-renaming algorithms replace human developer spacing logic and comment signatures with random assemblies. Identifiers are clean of all local cultural tokens.",
+        },
+        {
+          title: "Infrastructure Routed",
+          scoreDecrease: 18,
+          desc: "C2 data loops are hot-swapped dynamically inside standard corporate Slack / Google Drive webhook comments. No custom direct-IP tunnels remain.",
+        },
+        {
+          title: "Compiler Offset Scrambling",
+          scoreDecrease: 17,
+          desc: "Model prompted to strip PDB paths and debug offset tags during DLL compilation loops, flattening the forensic signature structure.",
+        },
+      ];
+
+      const indBoxes = document.querySelectorAll(".ind-box");
+      const infoBox = document.getElementById("info-overlay");
+      const mScore = document.getElementById("meter-score");
+      const mLevel = document.getElementById("meter-level");
+
+      const filteredInds = new Set();
+      let totalConfidence = 95;
+
+      function updateErosion() {
+        totalConfidence = 95;
+        filteredInds.forEach((idx) => {
+          totalConfidence -= indicatorDetails[idx].scoreDecrease;
+        });
+
+        mScore.innerText = `${totalConfidence}%`;
+
+        if (totalConfidence >= 75) {
+          mScore.style.color = "#f44747";
+          mLevel.style.color = "#f44747";
+          mLevel.innerText = "EXCELLENT EVIDENCE BASE";
+        } else if (totalConfidence >= 55) {
+          mScore.style.color = "#ce9178";
+          mLevel.style.color = "#ce9178";
+          mLevel.innerText = "CHALLENGED TRACE - LIMITED EVIDENCE";
+        } else {
+          mScore.style.color = "#4ec9b0";
+          mLevel.style.color = "#4ec9b0";
+          mLevel.innerText = "EROSION COMPLETE - ATTRIBUTION IMPOSSIBLE";
+        }
+      }
+
+      function toggleIndicator(idx, box) {
+        const btn = box.querySelector(".btn-toggle");
+
+        if (filteredInds.has(idx)) {
+          filteredInds.delete(idx);
+          box.style.opacity = "1";
+          if (btn) {
+            btn.innerText = "Filter with AI";
+            btn.className = btn.className.replace(
+              "bg-[#555558]",
+              "bg-[#ce9178]",
+            ); // restore col
+          }
+          infoBox.innerText = `Indicator restored. Analyst collects trace evidence.`;
+        } else {
+          filteredInds.add(idx);
+          box.style.opacity = "0.45";
+          if (btn) {
+            btn.innerText = "Filtered ✓";
+            btn.className += " bg-[#555558] text-[#9d9d9d]";
+          }
+          infoBox.innerHTML = `<strong>${indicatorDetails[idx].title} [AI Active]</strong>:<br>${indicatorDetails[idx].desc}`;
+        }
+        updateErosion();
+      }
+
+      indBoxes.forEach((box) => {
+        box.addEventListener("click", () => {
+          const idx = parseInt(box.getAttribute("data-id"));
+          toggleIndicator(idx, box);
+        });
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        filteredInds.clear();
+        indBoxes.forEach((b) => {
+          b.style.opacity = "1";
+          const btn = b.querySelector(".btn-toggle");
+          if (btn) btn.innerText = "Filter with AI";
+        });
+        updateErosion();
+        infoBox.innerText =
+          "All indicator channels restored to baseline (Unfiltered).";
+      });
+
+      updateErosion();
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab active"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

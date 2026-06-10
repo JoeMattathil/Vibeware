@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>02. AI Tools Ecosystem Map</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          02. AI Tools Ecosystem Map
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Fire Ecosystem streams
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#4fc1ff] uppercase"
+              >VISUALISATION 02</span
+            >
+            <h2
+              class="text-2xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              AI ECOSYSTEM
+            </h2>
+            <p class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-6">
+              Modern cyber orchestration leverages multiple diverse nodes of the
+              generative AI landscape. Watch the flow streams of OSINT,
+              multi-modal synthesis, and blackhat models route toward the
+              malicious threat actor.
+            </p>
+            <div
+              class="grid grid-cols-2 gap-2 text-lg font-medium font-mono mb-4 text-center"
+            >
+              <span
+                class="p-2 border border-[#3e3e42] bg-[#1e1e1e] text-[#ce9178]"
+                >OSINT &amp; Automation</span
+              >
+              <span
+                class="p-2 border border-[#3e3e42] bg-[#1e1e1e] text-[#4ec9b0]"
+                >Blackhat GenAI</span
+              >
+              <span
+                class="p-2 border border-[#3e3e42] bg-[#1e1e1e] text-[#4fc1ff]"
+                >Voice / Deepfakes</span
+              >
+              <span
+                class="p-2 border border-[#3e3e42] bg-[#1e1e1e] text-[#b5cea8]"
+                >Local / Open LLM</span
+              >
+            </div>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[120px] flex items-center"
+          >
+            Click on any orbiting nodes to identify model capability and attack
+            attribution vector metrics.
+          </div>
+        </div>
+
+        <!-- Right Panel - Orbiting Tree Canvas -->
+        <div
+          class="lg:w-2/3 flex items-center justify-center relative overflow-hidden"
+          style="min-height: 480px"
+        >
+          <svg
+            id="ecosystem-svg"
+            class="w-full h-full min-h-[460px]"
+            viewBox="0 0 700 460"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Central Node (Threat Actor) -->
+            <g
+              id="central-threat-actor"
+              class="cursor-pointer"
+              transform="translate(350, 230)"
+            >
+              <circle
+                r="45"
+                fill="#f44747"
+                opacity="0.1"
+                class="animate-pulse"
+              ></circle>
+              <circle
+                r="36"
+                fill="#f44747"
+                stroke="#ffffff"
+                stroke-width="2"
+              ></circle>
+              <text
+                text-anchor="middle"
+                dy="-5"
+                font-family="monospace"
+                font-size="11"
+                fill="#ffffff"
+                font-weight="bold"
+              >
+                THREAT
+              </text>
+              <text
+                text-anchor="middle"
+                dy="11"
+                font-family="monospace"
+                font-size="11"
+                fill="#ffffff"
+                font-weight="bold"
+              >
+                ACTOR
+              </text>
+            </g>
+
+            <!-- Orbit Paths (Subtle background paths) -->
+            <ellipse
+              cx="350"
+              cy="230"
+              rx="260"
+              ry="170"
+              fill="none"
+              stroke="#2d2d30"
+              stroke-width="1.5"
+              stroke-dasharray="8 6"
+            ></ellipse>
+            <ellipse
+              cx="350"
+              cy="230"
+              rx="170"
+              ry="110"
+              fill="none"
+              stroke="#2d2d30"
+              stroke-width="1.5"
+              stroke-dasharray="4 4"
+            ></ellipse>
+
+            <g id="streams-group"></g>
+            <g id="orbiter-group"></g>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script>
+      const ecosystemData = {
+        center: { x: 350, y: 230 },
+        orbiters: [
+          // Inner Orbit (rx: 170, ry: 110)
+          {
+            label: "WormGPT",
+            angle: 0,
+            rad: 130,
+            scaleX: 1.3,
+            scaleY: 0.85,
+            color: "#4ec9b0",
+            detail:
+              "Blackhat LLM with no safety filters. Deployed directly to draft initial malware architectures.",
+          },
+          {
+            label: "FraudGPT",
+            angle: Math.PI / 2,
+            rad: 130,
+            scaleX: 1.3,
+            scaleY: 0.85,
+            color: "#4ec9b0",
+            detail:
+              "Malicious AI companion used to construct tailored social-engineering lures and exploits.",
+          },
+          {
+            label: "GPT-4 Jailbreak",
+            angle: Math.PI,
+            rad: 130,
+            scaleX: 1.3,
+            scaleY: 0.85,
+            color: "#ce9178",
+            detail:
+              "Commercial LLM leveraged covertly using adversarial system bypass roleplay scripts.",
+          },
+          {
+            label: "Claude Bypass",
+            angle: Math.PI * 1.5,
+            rad: 130,
+            scaleX: 1.3,
+            scaleY: 0.85,
+            color: "#ce9178",
+            detail:
+              "Iterative scaffolding payload used on frontier APIs to extract locked malware assemblies.",
+          },
+
+          // Outer Orbit (rx: 260, ry: 170)
+          {
+            label: "LLaMA-3",
+            angle: 0.2,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#b5cea8",
+            detail:
+              "Local, uncensored large language model deployed offline as a private hacking copilot.",
+          },
+          {
+            label: "Mistral",
+            angle: Math.PI / 3,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#b5cea8",
+            detail:
+              "Compact offline model tuned directly for rapid variable mutation in low-entropy environments.",
+          },
+          {
+            label: "GitHub Copilot",
+            angle: Math.PI * 0.7,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#4fc1ff",
+            detail:
+              "Commercial autocompleter abused to optimize variable wrappers and script segments.",
+          },
+          {
+            label: "SD-XL",
+            angle: Math.PI,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#4fc1ff",
+            detail:
+              "Stable Diffusion engine generating high-resolution steganographic graphic vectors/seals used inside files.",
+          },
+          {
+            label: "ElevenLabs",
+            angle: Math.PI * 1.3,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#b5cea8",
+            detail:
+              "High-fidelity text-to-speech audio cloning used in highly targeted spear-vishing attacks.",
+          },
+          {
+            label: "HeyGen",
+            angle: Math.PI * 1.6,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#ce9178",
+            detail:
+              "Deepfake synthesis workflow fabricating military briefing videos and watering hole materials.",
+          },
+          {
+            label: "AutoGPT",
+            angle: Math.PI * 1.8,
+            rad: 215,
+            scaleX: 1.25,
+            scaleY: 0.8,
+            color: "#007acc",
+            detail:
+              "Autonomous OSINT agent extracting corporate directory metrics on targets over direct public search endpoints.",
+          },
+        ],
+      };
+
+      const orbiterGroup = document.getElementById("orbiter-group");
+      const streamsGroup = document.getElementById("streams-group");
+      const infoBox = document.getElementById("info-overlay");
+
+      let animFrameId;
+      let angleOffset = 0;
+
+      function updateEcosystem() {
+        orbiterGroup.innerHTML = "";
+        streamsGroup.innerHTML = "";
+
+        ecosystemData.orbiters.forEach((orb) => {
+          // Calculate ellipsoidal coordinates
+          const radians = orb.angle + angleOffset;
+          const rx = orb.rad * orb.scaleX;
+          const ry = orb.rad * orb.scaleY;
+          const x = ecosystemData.center.x + rx * Math.cos(radians);
+          const y = ecosystemData.center.y + ry * Math.sin(radians);
+
+          // Flow stream particle lines (Node -> Center)
+          const connector = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "line",
+          );
+          connector.setAttribute("x1", x);
+          connector.setAttribute("y1", y);
+          connector.setAttribute("x2", ecosystemData.center.x);
+          connector.setAttribute("y2", ecosystemData.center.y);
+          connector.setAttribute("stroke", orb.color);
+          connector.setAttribute("stroke-width", "1.5");
+          connector.setAttribute("opacity", "0.22");
+          connector.setAttribute("stroke-dasharray", "5 10");
+          streamsGroup.appendChild(connector);
+
+          // Tiny flow packer (dot traveling)
+          const dot = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          const travelRatio = (Date.now() / 1500) % 1; // 0 to 1 loop
+          dot.setAttribute(
+            "cx",
+            x + (ecosystemData.center.x - x) * travelRatio,
+          );
+          dot.setAttribute(
+            "cy",
+            y + (ecosystemData.center.y - y) * travelRatio,
+          );
+          dot.setAttribute("r", "3");
+          dot.setAttribute("fill", orb.color);
+          streamsGroup.appendChild(dot);
+
+          // Orbiter Group
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("transform", `translate(${x}, ${y})`);
+          g.setAttribute("class", "cursor-pointer");
+
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          circle.setAttribute("r", "10");
+          circle.setAttribute("fill", "#252526");
+          circle.setAttribute("stroke", orb.color);
+          circle.setAttribute("stroke-width", "2");
+          g.appendChild(circle);
+
+          const text = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text",
+          );
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("y", "22");
+          text.setAttribute("font-size", "10");
+          text.setAttribute("fill", "#d4d4d4");
+          text.setAttribute("font-family", "monospace");
+          text.textContent = orb.label;
+          g.appendChild(text);
+
+          g.addEventListener("click", () => {
+            infoBox.innerHTML = `<strong>${orb.label}</strong> [Node Metric]: <br>${orb.detail}<br><br><span class="text-[#f44747] font-bold">Attribution Probability: High (APT36 Integration Indicator)</span>`;
+          });
+
+          orbiterGroup.appendChild(g);
+        });
+
+        angleOffset += 0.003; // Rotate orbiters slowly
+        animFrameId = requestAnimationFrame(updateEcosystem);
+      }
+
+      // Live click on central threat actor
+      document
+        .getElementById("central-threat-actor")
+        .addEventListener("click", () => {
+          infoBox.innerHTML = `<strong>Threat Actor (APT36 Controller Hub)</strong>: Evaluates incoming capabilities, compiling customized payload payloads mapped for regional target networks.`;
+        });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        cancelAnimationFrame(animFrameId);
+        angleOffset = 0;
+        updateEcosystem();
+      });
+
+      updateEcosystem();
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab active" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 14 PARADIGM</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 15 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 16 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 17 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 19 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

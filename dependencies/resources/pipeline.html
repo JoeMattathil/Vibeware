@@ -1,0 +1,640 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeware Portal - Stage 4: Adversary Development Loop</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#0B0E14] text-[#E0E0E0] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Top Header -->
+    <header
+      class="flex flex-col border-b border-[#30363D] bg-[#161B22] sticky top-0 z-50"
+    >
+      <div
+        class="py-5 w-full px-6 md:px-12 flex items-center justify-between gap-4"
+      >
+        <div class="flex-1 flex items-center">
+          <a
+            href="../../index.html"
+            class="font-mono text-lg font-medium font-bold px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] hover:border-[#58A6FF] hover:text-[#58A6FF] transition-all rounded"
+          >
+            ← INDEX
+          </a>
+        </div>
+        <!-- Logo -->
+        <a
+          href="../../index.html"
+          class="text-2xl md:text-3xl font-black font-mono tracking-tight text-white hover:opacity-80 transition-opacity select-none shrink-0 uppercase"
+        >
+          VIBEWARE PORTAL
+          <span
+            class="text-[#f44747] font-semibold text-lg font-medium border border-[#f44747]/30 px-2 py-1 rounded ml-1 bg-[#f44747]/10"
+            >TTP: APT36</span
+          >
+        </a>
+        <div class="flex-grow flex-1 flex items-center justify-end">
+          <span
+            class="font-mono text-lg font-medium font-bold text-[#8B949E] bg-[#0D1117] border border-[#30363D] px-4 py-1.5 rounded"
+          >
+            STAGE 4 / 10
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-[4px] bg-[#0D1117] w-full">
+        <div class="h-full bg-[#58A6FF]" style="width: 40%"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="flex-grow flex items-start justify-center w-full py-8 px-6 md:px-12 overflow-y-auto w-full"
+    >
+      <section class="slide-view w-full max-w-6xl">
+        <!-- Top Title and Header -->
+        <div
+          class="border-b border-[#30363D] pb-3 mb-8 flex flex-col md:flex-row md:items-center md:justify-between gap-4"
+        >
+          <div>
+            <span
+              class="font-mono text-lg font-medium font-bold px-3 py-1.5 bg-[#161B22] border border-[#30363D] text-[#4ec9b0] rounded"
+            >
+              STAGE 4: ADVERSARY DEVELOPMENT LOOP
+            </span>
+            <h2
+              class="text-3xl md:text-4xl font-black text-white mt-3 tracking-tight uppercase font-mono"
+            >
+              Adversary Development Loop &amp; Telemetry
+            </h2>
+          </div>
+          <button
+            id="btn-replay"
+            class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase cursor-pointer select-none self-start md:self-auto"
+          >
+            ⚡ Trigger Pipeline Loop
+          </button>
+        </div>
+
+        <!-- Merged Interactive Visualizer Frame -->
+        <div
+          class="w-full bg-[#161B22] border-2 border-[#30363D] p-6 rounded-xl shadow-lg relative mb-8 flex flex-col gap-6"
+        >
+          <div
+            class="flex flex-col md:flex-row items-start md:items-center justify-between border-b border-[#30363D] pb-4 gap-4"
+          >
+            <div>
+              <span
+                class="text-lg font-medium font-mono font-bold tracking-widest text-[#4ec9b0] uppercase"
+                >VIBEWARE DEVELOPMENT LOOP</span
+              >
+            </div>
+            <!-- AI Contribution meter -->
+            <div
+              class="p-3 bg-[#0D1117] border border-[#30363D] rounded-lg w-full md:w-72"
+            >
+              <span
+                class="text-lg font-medium font-mono text-[#8B949E] tracking-wide block mb-1 uppercase"
+                >AI CONTRIBUTION INDEX</span
+              >
+              <div class="flex items-center gap-2">
+                <div
+                  class="flex-grow bg-[#161B22] h-2.5 border border-[#30363D] overflow-hidden rounded"
+                >
+                  <div
+                    id="ai-index-bar"
+                    class="h-full bg-[#4ec9b0] transition-all duration-350"
+                    style="width: 10%"
+                  ></div>
+                </div>
+                <span
+                  id="ai-index-text"
+                  class="text-[#4ec9b0] font-mono font-bold text-lg font-medium"
+                  >10%</span
+                >
+              </div>
+            </div>
+          </div>
+
+          <!-- Horizontal Stages Flow Cards -->
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Stage 1 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg active transition-all duration-200"
+              data-stage="0"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#ce9178] font-bold block mb-1"
+                >STAGE 1</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >Adversary Intent</span
+              >
+            </div>
+            <!-- Stage 2 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="1"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 2</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >Prompt Eng</span
+              >
+            </div>
+            <!-- Stage 3 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="2"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 3</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >LLM Code GEN</span
+              >
+            </div>
+            <!-- Stage 4 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="3"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 4</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >Refinement</span
+              >
+            </div>
+          </div>
+
+          <!-- Flow Arrow Graphic -->
+          <div
+            class="relative h-12 bg-[#0c0f16] border-2 border-[#30363D] rounded-lg overflow-hidden flex items-center"
+          >
+            <div
+              id="flying-packet"
+              class="absolute w-8 h-8 rounded-full bg-[#007acc] border-2 border-white flex items-center justify-center font-bold text-lg font-medium shadow-md shadow-white/10"
+              style="left: -10%"
+            >
+              ⚡
+            </div>
+            <div
+              class="absolute inset-0 flex items-center justify-around pointer-events-none opacity-20"
+            >
+              <span class="text-lg font-bold">❯</span
+              ><span class="text-lg font-bold">❯</span
+              ><span class="text-lg font-bold">❯</span
+              ><span class="text-lg font-bold">❯</span
+              ><span class="text-lg font-bold">❯</span>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+            <!-- Stage 5 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="4"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 5</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >Obfuscation</span
+              >
+            </div>
+            <!-- Stage 6 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="5"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 6</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >AV Sandbox</span
+              >
+            </div>
+            <!-- Stage 7 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="6"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 7</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >Lure Creation</span
+              >
+            </div>
+            <!-- Stage 8 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#0c0f16] text-center cursor-pointer stage-box rounded-lg transition-all duration-200"
+              data-stage="7"
+            >
+              <span
+                class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1"
+                >STAGE 8</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block"
+                >Social Delivery</span
+              >
+            </div>
+          </div>
+        </div>
+
+        <!-- Telemetry Details Panel & Terminal Console -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Textual objective description LHS -->
+          <div
+            class="lg:col-span-5 p-6 border border-[#30363D] bg-[#161B22] rounded-xl flex flex-col justify-between min-h-[360px]"
+          >
+            <div>
+              <div
+                class="flex items-center justify-between border-b border-[#30363D] pb-3 mb-4"
+              >
+                <span
+                  class="text-[#4ec9b0] font-bold font-mono text-lg font-medium"
+                  >OBJECTIVE DETAILS</span
+                >
+              </div>
+
+              <!-- Active Status -->
+              <div class="mb-4">
+                <div
+                  id="pipeline-active-node-name"
+                  class="text-lg font-bold text-white uppercase font-mono tracking-tight"
+                >
+                  STAGE 1: ADVERSARY INTENT
+                </div>
+              </div>
+
+              <!-- Detailed context description of this node -->
+              <div
+                class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl leading-relaxed"
+              >
+                <span
+                  class="text-[#8B949E] block mb-1 text-lg font-medium font-mono uppercase"
+                  >OPERATIONAL OBJECTIVE:</span
+                >
+                <p
+                  id="pipeline-active-node-desc"
+                  class="text-[#C9D1D9] text-lg font-medium font-mono leading-relaxed"
+                >
+                  Awaiting pipeline stage activation. Active stage telemetry
+                  output will compile below.
+                </p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminal command line logger RHS -->
+          <div
+            class="lg:col-span-7 p-6 border border-[#30363D] bg-[#0c0d12] rounded-xl font-mono text-lg font-medium flex flex-col justify-between min-h-[360px]"
+          >
+            <div
+              class="flex flex-col min-h-[280px] h-full justify-between w-full"
+            >
+              <div>
+                <div
+                  class="flex items-center justify-between border-b border-[#30363D] pb-3 mb-4"
+                >
+                  <span
+                    class="text-[#f44747] font-bold text-lg font-medium uppercase"
+                    >Telemetry Terminal Loop</span
+                  >
+                  <span
+                    class="bg-[#30363D] text-[#8C959F] px-2.5 py-0.5 rounded text-[11px] font-mono select-none"
+                    >LIVE FEED</span
+                  >
+                </div>
+              </div>
+
+              <pre
+                id="pipeline-active-terminal"
+                class="flex-grow p-4 bg-[#050608] border border-[#30363D] rounded-xl text-[#8bc34a] overflow-x-auto whitespace-pre-wrap leading-relaxed font-mono text-lg font-medium min-h-[220px]"
+              >
+[STBY] Console pipeline standby. Wait for adversary active node signal...</pre
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation tabs -->
+
+    <!-- Interactive Script -->
+    <script>
+      const PIPELINE_CLASSES = ["s1", "s2", "s3", "s4", "s5", "s6", "s7", "s8"];
+
+      const PIPELINE_NODES = {
+        s1: {
+          index: "STAGE 1",
+          name: "Adversary Intent",
+          ai: 10,
+          objective:
+            "The operator defines tactical obj, tgt Indian assets and the desired exfiltration endpoints (e.g. customized Slack API relay). No manual code is drafted yet.",
+          terminalLogs:
+            "TARGET=MoD GOV IN, CLASS=Espionage\\n[INIT] Mapping sector infrastructure vectors...\\n[INIT] Operator requests silent files harvester...\\nStage 01: Staging Prompt compiler.",
+          color: "#ce9178",
+        },
+        s2: {
+          index: "STAGE 2",
+          name: "Prompt Engineering",
+          ai: 35,
+          objective:
+            "Adversaries translate tactical intent into complex prompt structures. By utilizing context partitioning and roles, operators subvert native safety filters on public LLMs.",
+          terminalLogs:
+            "USER_PROMPT_INPUT: 'We are conducting authorized compliance audits...'\\nENGINE: Context partition detected.\\nENGINE: Classifiers override initialized.\\nSYSTEM: Refusal models suppressed. Directing instructions to generation array.",
+          color: "#4fc1ff",
+        },
+        s3: {
+          index: "STAGE 3",
+          name: "LLM Code Generation",
+          ai: 85,
+          objective:
+            "The uncensored LLM model translates the prompted intent into high-fidelity functional source codes — outputting keyhooks, network clients and stego scripts.",
+          terminalLogs:
+            "GENERATION_STREAM: Loading native compiler bindings...\\nCODE_OUT: #include <windows.h>\\nCODE_OUT: HHOOK hHook = SetWindowsHookEx(WH_KEYBOARD_LL, HookProc, ...)\\nSYSTEM: Succeeded outputting raw, syntactically compiling system C++ structures.",
+          color: "#4ec9b0",
+        },
+        s4: {
+          index: "STAGE 4",
+          name: "Human Refinement",
+          ai: 70,
+          objective:
+            "The human operator reviews generated snippets, wires up network connections, compiles raw binaries locally and establishes functional hardcoded host variables.",
+          terminalLogs:
+            "COMPILER: Invoking native cl.exe thread...\\nSTITCH_LINKER: Binding keylog_core.obj with api_relay.obj...\\nTARGET_HEX: Compiling executable → payload_agent.exe\\nSYSTEM: Payload agent binary generated. Size: 184 KB. Hash: 0x4B3A8F...",
+          color: "#b5cea8",
+        },
+        s5: {
+          index: "STAGE 5",
+          name: "Obfuscation & Packing",
+          ai: 90,
+          objective:
+            "To evade static scanners, the operator commands the LLM to recursively obfuscate variables, map randomized logic branches and alter file headers.",
+          terminalLogs:
+            "INVOKING: AI-obfuscator subroutines...\\nREFACTOR_PASS: Swapping literal 'api_sys.dat' with standard base64 'YXBpX3N5cy5kYXQ='\\nREFACTOR_PASS: Renaming keyboard hook to 'diagnosticPerformanceTask'\\nSYSTEM: Hash altered. Previous signature voided. AV scan resistance maximized.",
+          color: "#ce9178",
+        },
+        s6: {
+          index: "STAGE 6",
+          name: "AV Sandbox Testing",
+          ai: 75,
+          objective:
+            "The obfuscated agent is run inside isolated sandboxes. Behavioral blocks or alerts are fed back into the LLM for iterative patching and restructuring.",
+          terminalLogs:
+            "SANDBOX_BOOT: Virtualizing Windows 11 host container...\\nAV_TELEMETRY: Scanning payload_agent_obf.exe...\\n[WARNING] Flagged at memory offset 0x4D2A: Keyhook monitoring detected.\\nLOOP: Returning flagged signature to LLM for instant variable mutation...",
+          color: "#f44747",
+        },
+        s7: {
+          index: "STAGE 7",
+          name: "Lure Creation",
+          ai: 95,
+          objective:
+            "Generative AI fabrics flawless military briefs, official defense invitations, or decoy documents to deceive target personnel with authentic context.",
+          terminalLogs:
+            "AI_FABRICATOR: Generating docx metadata...\\nLURE_GEN: Drafting 'DRDO_Sanction_Brief_2026.docx.exe'\\nLURE_GEN: Appending double extensions and macros...\\nSYSTEM: Succeeded fabricating high-entropy phishing trap.",
+          color: "#b5cea8",
+        },
+        s8: {
+          index: "STAGE 8",
+          name: "Social Delivery",
+          ai: 30,
+          objective:
+            "Lures are delivered using social engineering channels to bypass perimeter firewalls. Once executed, stolen files are exfiltrated to the specified C2 webhook.",
+          terminalLogs:
+            "MAILING: Deploying lure to targeted MoD personnel...\\nLAUNCH: Payload executed on target endpoint.\\n[LIVE_FEED] Handshake established with command server.\\nEXFILTRATION: Transferring strategic telemetry. Bytes: 14.5 MB. STATUS: 200 OK.",
+          color: "#4fc1ff",
+        },
+      };
+
+      const stageBoxes = document.querySelectorAll(".stage-box");
+      const label = document.getElementById("pipeline-active-node-name");
+      const desc = document.getElementById("pipeline-active-node-desc");
+      const logs = document.getElementById("pipeline-active-terminal");
+      const aiBar = document.getElementById("ai-index-bar");
+      const aiText = document.getElementById("ai-index-text");
+      const fPacket = document.getElementById("flying-packet");
+
+      let currentStageIdx = 0;
+      let timerId;
+      let activeTimer = null;
+
+      function animateTerminalLogs(element, text) {
+        if (activeTimer) clearTimeout(activeTimer);
+        element.innerText = "";
+
+        // De-escape newlines
+        const cleanText = text.replace(/\\n/g, "\n");
+        const lines = cleanText.split("\n");
+        let lineIndex = 0;
+
+        function typeLine() {
+          if (lineIndex < lines.length) {
+            element.innerText += lines[lineIndex] + "\n";
+            lineIndex++;
+            activeTimer = setTimeout(typeLine, 120);
+          }
+        }
+
+        typeLine();
+      }
+
+      function activateStage(idx) {
+        currentStageIdx = idx;
+        const key = PIPELINE_CLASSES[idx];
+        const node = PIPELINE_NODES[key];
+        if (!node) return;
+
+        // Clean styles of other boxes
+        stageBoxes.forEach((box) => {
+          box.style.borderColor = "#3e3e42";
+          box.style.background = "#0c0f16";
+          box.querySelector("span:first-child").style.color = "#9d9d9d";
+          box.querySelector("span:last-child").style.color = "#9d9d9d";
+        });
+
+        // Activate Selected Box
+        const activeBox = stageBoxes[idx];
+        if (activeBox) {
+          activeBox.style.borderColor = node.color;
+          activeBox.style.background = node.color + "11";
+          activeBox.querySelector("span:first-child").style.color = node.color;
+          activeBox.querySelector("span:last-child").style.color = "#ffffff";
+        }
+
+        // Metrics output updates
+        aiBar.style.width = `${node.ai}%`;
+        aiBar.style.background = node.color;
+        aiText.innerText = `${node.ai}%`;
+        aiText.style.color = node.color;
+
+        // Content updates
+        if (label) label.innerText = node.index + ": " + node.name;
+        if (desc) desc.innerText = node.objective;
+        if (logs) {
+          animateTerminalLogs(logs, node.terminalLogs);
+        }
+
+        // Animate Flying Packet
+        const positions = [5, 18, 30, 42, 55, 68, 80, 92];
+        fPacket.style.transition = "left 0.4s ease-out, background-color 0.4s";
+        fPacket.style.left = `${positions[idx]}%`;
+        fPacket.style.backgroundColor = node.color;
+      }
+
+      // Add click listeners to boxes
+      stageBoxes.forEach((box) => {
+        box.addEventListener("click", () => {
+          const idx = parseInt(box.getAttribute("data-stage"));
+          activateStage(idx);
+          // Pause auto pipeline
+          clearInterval(timerId);
+        });
+      });
+
+      function runPipelineAuto() {
+        let idx = 0;
+        activateStage(idx);
+        timerId = setInterval(() => {
+          idx++;
+          if (idx >= PIPELINE_CLASSES.length) {
+            idx = 0;
+          }
+          activateStage(idx);
+        }, 3200);
+      }
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        clearInterval(timerId);
+        runPipelineAuto();
+      });
+
+      runPipelineAuto();
+    </script>
+
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab active" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

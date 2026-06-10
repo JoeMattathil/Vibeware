@@ -1,0 +1,463 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeware Portal - Stage 9: Layered Mitigations &amp; Policies</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#0B0E14] text-[#E0E0E0] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Top Header -->
+    <header
+      class="flex flex-col border-b border-[#30363D] bg-[#161B22] sticky top-0 z-50"
+    >
+      <div
+        class="py-5 w-full px-6 md:px-12 flex items-center justify-between gap-4"
+      >
+        <div class="flex-1 flex items-center">
+          <a
+            href="../../index.html"
+            class="font-mono text-lg font-medium font-bold px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] hover:border-[#58A6FF] hover:text-[#58A6FF] transition-all rounded"
+          >
+            ← INDEX
+          </a>
+        </div>
+        <!-- Logo -->
+        <a
+          href="../../index.html"
+          class="text-2xl md:text-3xl font-black font-mono tracking-tight text-white hover:opacity-80 transition-opacity select-none shrink-0 uppercase"
+        >
+          VIBEWARE PORTAL
+          <span
+            class="text-[#f44747] font-semibold text-lg font-medium border border-[#f44747]/30 px-2 py-1 rounded ml-1 bg-[#f44747]/10"
+            >TTP: APT36</span
+          >
+        </a>
+        <div class="flex-grow flex-1 flex items-center justify-end">
+          <span
+            class="font-mono text-lg font-medium font-bold text-[#8B949E] bg-[#0D1117] border border-[#30363D] px-4 py-1.5 rounded"
+          >
+            STAGE 9 / 10
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-[4px] bg-[#0D1117] w-full">
+        <div class="h-full bg-[#58A6FF]" style="width: 90%"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="flex-grow flex items-start justify-center w-full py-8 px-6 md:px-12 overflow-y-auto"
+    >
+      <section class="slide-view w-full max-w-6xl">
+        <div class="border-b border-[#30363D] pb-3 mb-8">
+          <span
+            class="font-mono text-lg font-medium font-bold px-3 py-1.5 bg-[#161B22] border border-[#30363D] text-[#4ec9b0] rounded"
+          >
+            STAGE 9: DEFENDER CAPABILITY MATRIX
+          </span>
+          <h2
+            class="text-3xl md:text-4xl font-black text-white mt-3 tracking-tight uppercase font-mono"
+          >
+            Layered Mitigations &amp; National Security Policies
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left Checklist panel -->
+          <div
+            class="lg:col-span-6 p-6 border border-[#30363D] bg-[#161B22] rounded-xl flex flex-col justify-between"
+          >
+            <div>
+              <div
+                class="border-b border-[#30363D] pb-3 mb-5 flex justify-between items-center text-lg font-medium font-mono"
+              >
+                <span class="text-[#9d9d9d] uppercase font-bold"
+                  >Interactive Defense Stack</span
+                >
+                <span class="text-[#8B949E]"
+                  >Mitigation level calibrations</span
+                >
+              </div>
+
+              <div class="space-y-4" id="defense-layers-container">
+                <!-- Checkboxes populated here dynamically -->
+              </div>
+            </div>
+          </div>
+
+          <!-- Right metrics and briefing panel -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-6">
+            <div
+              class="p-6 border border-[#30363D] bg-[#161B22] rounded-xl animate-fade-in"
+            >
+              <h3
+                class="text-lg font-medium font-mono uppercase tracking-wider text-[#9d9d9d] mb-4 font-bold"
+              >
+                Calibrated Posture Metrics
+              </h3>
+
+              <div class="grid grid-cols-2 gap-4">
+                <!-- Gauge 1 -->
+                <div
+                  class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl"
+                >
+                  <span
+                    class="text-lg font-medium text-[#8B949E] font-mono uppercase block mb-1"
+                    >Defense Coverage Ratio</span
+                  >
+                  <div
+                    id="gauge-defense-score"
+                    class="text-3xl font-black font-mono text-[#4ec9b0]"
+                  >
+                    0%
+                  </div>
+                  <div
+                    class="h-2 w-full bg-[#30363D] rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      id="gauge-defense-fill"
+                      class="h-full bg-[#4ec9b0] transition-all duration-300"
+                      style="width: 0%"
+                    ></div>
+                  </div>
+                </div>
+
+                <!-- Gauge 2 -->
+                <div
+                  class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl"
+                >
+                  <span
+                    class="text-lg font-medium text-[#8B949E] font-mono uppercase block mb-1"
+                    >Residual Danger Index</span
+                  >
+                  <div
+                    id="gauge-risk-score"
+                    class="text-3xl font-black font-mono text-[#f44747]"
+                  >
+                    100%
+                  </div>
+                  <div
+                    class="h-2 w-full bg-[#30363D] rounded-full mt-2 overflow-hidden"
+                  >
+                    <div
+                      id="gauge-risk-fill"
+                      class="h-full bg-[#f44747] transition-all duration-300"
+                      style="width: 100%"
+                    ></div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Live containment banner alert -->
+              <div
+                id="defense-containment-banner"
+                class="mt-4 p-4 border rounded-xl text-lg font-medium leading-relaxed transition-colors duration-300 font-mono"
+              >
+                Calculating defense stack integrity coordinates...
+              </div>
+            </div>
+
+            <!-- National Security advices -->
+            <div
+              id="policy-brief-panel"
+              class="p-6 border border-[#ce9178]/25 bg-[#ce9178]/5 rounded-xl flex-grow flex flex-col justify-between"
+            >
+              <div>
+                <h3
+                  class="text-lg font-medium font-bold text-white mb-4 uppercase tracking-tight flex items-center gap-1.5 font-mono"
+                >
+                  🛡️ Strategic National Policy Advice
+                </h3>
+                <ul
+                  class="text-lg font-medium text-[#8B949E] space-y-3 font-mono"
+                  id="policy-recommendations-list"
+                >
+                  <!-- Advices injected dynamically -->
+                </ul>
+              </div>
+
+              <div
+                class="mt-5 pt-3 border-t border-[#30363D] text-[10px] text-[#ce9178]/70 font-mono"
+              >
+                *Advisory calibrations align with dynamic pipeline threat
+                behaviors recorded in active Transparent Tribe campaigns
+                (2025-26).
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation tabs -->
+
+    <!-- Interactive script -->
+    <script>
+      const MITIGATION_LAYERS = [
+        {
+          id: "dns-block",
+          name: "Dynamic DNS Domain Blocks",
+          desc: "Instantly flags newly created dynamic domains exfiltrated by CapraRAT modules.",
+          value: 15,
+        },
+        {
+          id: "ssl-audit",
+          name: "SSL/TLS API Packet Audits",
+          desc: "Unpacks encrypted telemetry flows targeting public communication routes like Telegram bot links.",
+          value: 25,
+        },
+        {
+          id: "edr-behavior",
+          name: "EDR Process Behavioral Analysis",
+          desc: "Flags low-level keyhook registration events initiated by low-entropy compiled executables.",
+          value: 35,
+        },
+        {
+          id: "llm-guard",
+          name: "Frontier LLM Input Redlining",
+          desc: "Enforces defensive pattern match checks directly on LLM query payloads.",
+          value: 15,
+        },
+        {
+          id: "mal-sandbox",
+          name: "Automated Sandbox Testing Loops",
+          desc: "Isolates incoming attachments, analyzing process execution for backdoor markers.",
+          value: 10,
+        },
+      ];
+
+      const activeMitigations = new Set(["dns-block", "edr-behavior"]);
+      const container = document.getElementById("defense-layers-container");
+
+      function renderDefenseChecklist() {
+        if (!container) return;
+
+        container.innerHTML = MITIGATION_LAYERS.map((item) => {
+          const active = activeMitigations.has(item.id);
+          return `
+            <div data-id="${item.id}" class="defense-row p-4 border rounded-xl cursor-pointer transition-all duration-200 flex items-center justify-between group mb-3.5 last:mb-0 ${
+              active
+                ? "bg-[#0d1117] border-[#4ec9b0] shadow-inner"
+                : "bg-[#161B22] border-[#30363D] opacity-60 hover:opacity-100"
+            }">
+              <div class="flex items-center gap-3">
+                <div class="w-5 h-5 border flex items-center justify-center rounded-sm transition-all duration-150 ${
+                  active
+                    ? "border-[#4ec9b0] bg-[#4ec9b0]"
+                    : "border-[#8B949E] bg-[#0E1117] group-hover:border-[#4ec9b0]"
+                }">
+                  ${active ? `<span class="text-white text-lg font-medium font-black">✓</span>` : ""}
+                </div>
+                <div>
+                  <span class="text-lg font-medium font-bold text-white uppercase font-mono block">${item.name}</span>
+                  <span class="text-lg font-medium text-[#8B949E] font-mono leading-loose block mt-1.5">${item.desc}</span>
+                </div>
+              </div>
+              <span class="text-lg font-medium font-mono font-bold text-[#4ec9b0] shrink-0 ml-3">+${item.value}%</span>
+            </div>
+          `;
+        }).join("");
+
+        // Attach listeners
+        container.querySelectorAll(".defense-row").forEach((row) => {
+          row.addEventListener("click", () => {
+            const id = row.getAttribute("data-id");
+            if (!id) return;
+
+            if (activeMitigations.has(id)) {
+              activeMitigations.delete(id);
+            } else {
+              activeMitigations.add(id);
+            }
+
+            renderDefenseChecklist();
+            recalculateMetrics();
+          });
+        });
+      }
+
+      function recalculateMetrics() {
+        let coverage = 0;
+        activeMitigations.forEach((id) => {
+          const val = MITIGATION_LAYERS.find((l) => l.id === id);
+          if (val) coverage += val.value;
+        });
+
+        coverage = Math.min(coverage, 100);
+        const dangerIdx = Math.max(100 - coverage, 0);
+
+        // Update elements
+        const defScore = document.getElementById("gauge-defense-score");
+        const defFill = document.getElementById("gauge-defense-fill");
+        const riskScore = document.getElementById("gauge-risk-score");
+        const riskFill = document.getElementById("gauge-risk-fill");
+        const banner = document.getElementById("defense-containment-banner");
+        const recommendationsList = document.getElementById(
+          "policy-recommendations-list",
+        );
+
+        if (defScore) defScore.innerText = coverage + "%";
+        if (defFill) defFill.style.width = coverage + "%";
+        if (riskScore) riskScore.innerText = dangerIdx + "%";
+        if (riskFill) riskFill.style.width = dangerIdx + "%";
+
+        // Update banner text
+        if (banner) {
+          if (coverage < 40) {
+            banner.innerText =
+              "❌ CRITICAL DEFENSE CRACK: The active defense rings are statistically insufficient. Obfuscated backdoor payloads can successfully bypass sandboxes and exfiltrate military credentials.";
+            banner.className =
+              "mt-4 p-4 rounded-xl text-sm leading-relaxed font-bold bg-[#f44747]/10 text-[#f44747] border border-[#f44747]/20";
+          } else if (coverage < 70) {
+            banner.innerText =
+              "⚠️ ELEVATED DEFENSE POSTURE: System has moderate active defenses. Most simple key logger scripts are flagged, but advanced custom pipeline iterations might escape SSL or API proxy sensors.";
+            banner.className =
+              "mt-4 p-4 rounded-xl text-sm leading-relaxed font-bold bg-[#ce9178]/10 text-[#ce9178] border border-[#ce9178]/20";
+          } else {
+            banner.innerText =
+              "🛡️ SECURE SYSTEM CAPABILITY: Comprehensive coverage calibration active! Behavior monitoring coupled with SSL exfil packet audits effectively contains high-entropy compiled malware.";
+            banner.className =
+              "mt-4 p-4 rounded-xl text-sm leading-relaxed font-bold bg-[#3FB950]/10 text-[#3FB950] border border-[#3FB950]/20";
+          }
+        }
+
+        // Update advice briefs
+        if (recommendationsList) {
+          let listHtml = "";
+          if (activeMitigations.has("dns-block")) {
+            listHtml += `<li class="flex items-start gap-2.5 p-2 bg-[#0D1117] border border-[#30363D] rounded-lg">
+              <span class="text-[#3FB950] font-bold">✓</span> <span>Maintain dynamic blacklists querying newly registered .IN domain records matching common exfiltration patterns.</span>
+            </li>`;
+          }
+          if (activeMitigations.has("ssl-audit")) {
+            listHtml += `<li class="flex items-start gap-2.5 p-2 bg-[#0D1117] border border-[#30363D] rounded-lg">
+              <span class="text-[#3FB950] font-bold">✓</span> <span>Audit encrypted exfiltration attempts targeting public webhook systems (Telegram, Slack) by installing central decryption proxy devices.</span>
+            </li>`;
+          }
+          if (activeMitigations.has("edr-behavior")) {
+            listHtml += `<li class="flex items-start gap-2.5 p-2 bg-[#0D1117] border border-[#30363D] rounded-lg">
+              <span class="text-[#3FB950] font-bold">✓</span> <span>Enforce EDR system settings that flag low-level keyboard message hook registrations initiated outside approved administrative tasks.</span>
+            </li>`;
+          }
+          if (listHtml === "") {
+            listHtml = `<li class="text-[#8B949E] italic text-center p-4">Enable defense mitigations on the left-hand stack to review policy recommendations.</li>`;
+          }
+          recommendationsList.innerHTML = listHtml;
+        }
+      }
+
+      // Bootstrap
+      renderDefenseChecklist();
+      recalculateMetrics();
+    </script>
+
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab active" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

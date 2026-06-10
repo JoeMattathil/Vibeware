@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>08. Cloud API C2 Architecture</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-5xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          08. Cloud API C2 Architecture
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Fire Exfiltration Stream
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#4fc1ff] uppercase"
+              >VISUALISATION 08</span
+            >
+            <h2
+              class="text-5xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              C2 ARCHITECTURE
+            </h2>
+            <p class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-4">
+              APT36 uses legitimate cloud platforms (Slack, Google Drive,
+              Dropbox) as command-and-control relays. Exfiltration data flows
+              upward while commands route downward, remaining hidden from local
+              firewalls.
+            </p>
+            <div
+              class="p-4 bg-[#1e1e1e] border-l-4 border-[#a3e635] text-lg font-medium font-mono text-[#a3e635] uppercase font-bold leading-relaxed mb-3"
+            >
+              ● Redundancy backup: Active<br />
+              In case of proxy block, communication loops automatically hot-swap
+              to fallback Drive comment webhooks.
+            </div>
+          </div>
+          <!-- <div id="info-overlay" class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[100px] flex items-center">
+            Monitor the animated diagram to see live packets travelling between boundary layers.
+          </div> -->
+        </div>
+
+        <!-- Right Panel - Interactive High-Contrast SVG Schematic -->
+        <div
+          class="lg:w-2/3 flex items-center justify-center relative overflow-hidden bg-[#161618] border border-[#3e3e42] rounded-lg p-4"
+          style="min-height: 520px"
+        >
+          <svg
+            id="c2-architecture-svg"
+            class="w-full h-full min-h-[480px]"
+            viewBox="0 0 600 480"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <defs>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3.5" result="blur" />
+                <feComposite in="SourceGraphic" in2="blur" operator="over" />
+              </filter>
+            </defs>
+
+            <!-- Background Track Connector Lines with arrows -->
+            <g id="connector-lines">
+              <!-- L4 (300, 435) to L3 (300, 305) -->
+              <line
+                x1="300"
+                y1="435"
+                x2="300"
+                y2="305"
+                stroke="#f44747"
+                stroke-width="4"
+                stroke-dasharray="8 4"
+                opacity="0.65"
+              />
+              <!-- L3 (300, 305) to L2 Slack (140, 175) -->
+              <line
+                x1="300"
+                y1="305"
+                x2="140"
+                y2="175"
+                stroke="#4fc1ff"
+                stroke-width="3"
+                opacity="0.5"
+              />
+              <!-- L3 (300, 305) to L2 Drive (300, 175) -->
+              <line
+                x1="300"
+                y1="305"
+                x2="300"
+                y2="175"
+                stroke="#4fc1ff"
+                stroke-width="3"
+                opacity="0.5"
+              />
+              <!-- L3 (300, 305) to L2 Dropbox (460, 175) -->
+              <line
+                x1="300"
+                y1="305"
+                x2="460"
+                y2="175"
+                stroke="#4fc1ff"
+                stroke-width="3"
+                opacity="0.5"
+              />
+              <!-- L2 Slack (140, 175) to L1 (300, 50) -->
+              <line
+                x1="140"
+                y1="175"
+                x2="300"
+                y2="50"
+                stroke="#ce9178"
+                stroke-width="3"
+                opacity="0.5"
+              />
+              <!-- L2 Drive (300, 175) to L1 (300, 50) -->
+              <line
+                x1="300"
+                y1="175"
+                x2="300"
+                y2="50"
+                stroke="#ce9178"
+                stroke-width="3"
+                opacity="0.5"
+              />
+              <!-- L2 Dropbox (460, 175) to L1 (300, 50) -->
+              <line
+                x1="460"
+                y1="175"
+                x2="300"
+                y2="50"
+                stroke="#ce9178"
+                stroke-width="3"
+                opacity="0.5"
+              />
+            </g>
+
+            <!-- Loop Cycling Glowing Data Packets -->
+            <g id="packets-group"></g>
+
+            <!-- Node Groups -->
+            <!-- L1: Admin Operator layer -->
+            <g id="node-l1">
+              <rect
+                x="130"
+                y="25"
+                width="340"
+                height="42"
+                rx="6"
+                fill="#1e1e1e"
+                stroke="#ce9178"
+                stroke-width="2.5"
+              ></rect>
+              <text
+                x="300"
+                y="44"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="12"
+                font-family="monospace"
+                font-weight="bold"
+                letter-spacing="0.5"
+              >
+                L1: ADVERSARY OPERATOR ENGINE
+              </text>
+              <text
+                x="300"
+                y="58"
+                text-anchor="middle"
+                fill="#ce9178"
+                font-size="10"
+                font-family="monospace"
+              >
+                (APT36 HQ Command Console Hub)
+              </text>
+            </g>
+
+            <!-- L2: Cloud Relays (Slack, Google Drive, Dropbox) -->
+            <!-- L2 - Slack Node -->
+            <g
+              id="node-slack"
+              class="cursor-pointer"
+              onclick="forceSelectCloud('Slack')"
+            >
+              <rect
+                x="65"
+                y="148"
+                width="135"
+                height="50"
+                rx="6"
+                fill="#1e1e1e"
+                stroke="#3e3e42"
+                stroke-width="2.5"
+                id="rect-slack"
+                style="transition: all 0.3s"
+              ></rect>
+              <text
+                x="132"
+                y="170"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="13"
+                font-family="monospace"
+                font-weight="bold"
+              >
+                💬 Slack
+              </text>
+              <text
+                x="132"
+                y="186"
+                text-anchor="middle"
+                fill="#b5b5b5"
+                font-size="11"
+                font-family="monospace"
+              >
+                Webhooks API
+              </text>
+            </g>
+            <!-- L2 - Drive Node -->
+            <g
+              id="node-drive"
+              class="cursor-pointer"
+              onclick="forceSelectCloud('Google Drive')"
+            >
+              <rect
+                x="232"
+                y="148"
+                width="135"
+                height="50"
+                rx="6"
+                fill="#1e1e1e"
+                stroke="#3e3e42"
+                stroke-width="2.5"
+                id="rect-drive"
+                style="transition: all 0.3s"
+              ></rect>
+              <text
+                x="300"
+                y="170"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="13"
+                font-family="monospace"
+                font-weight="bold"
+              >
+                📁 Google Drive
+              </text>
+              <text
+                x="300"
+                y="186"
+                text-anchor="middle"
+                fill="#b5b5b5"
+                font-size="11"
+                font-family="monospace"
+              >
+                Comments API
+              </text>
+            </g>
+            <!-- L2 - Dropbox Node -->
+            <g
+              id="node-dropbox"
+              class="cursor-pointer"
+              onclick="forceSelectCloud('Dropbox')"
+            >
+              <rect
+                x="400"
+                y="148"
+                width="135"
+                height="50"
+                rx="6"
+                fill="#1e1e1e"
+                stroke="#3e3e42"
+                stroke-width="2.5"
+                id="rect-dropbox"
+                style="transition: all 0.3s"
+              ></rect>
+              <text
+                x="468"
+                y="170"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="13"
+                font-family="monospace"
+                font-weight="bold"
+              >
+                📦 Dropbox
+              </text>
+              <text
+                x="468"
+                y="186"
+                text-anchor="middle"
+                fill="#b5b5b5"
+                font-size="11"
+                font-family="monospace"
+              >
+                Storage API
+              </text>
+            </g>
+
+            <!-- L3: Cloudflare Proxy shield -->
+            <g id="node-l3">
+              <rect
+                x="130"
+                y="280"
+                width="340"
+                height="42"
+                rx="6"
+                fill="#1e1e1e"
+                stroke="#f44747"
+                stroke-width="2.5"
+              ></rect>
+              <text
+                x="300"
+                y="299"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="12"
+                font-family="monospace"
+                font-weight="bold"
+                letter-spacing="0.5"
+              >
+                L3: ANONYMOUS REVERSE PROXY LAYER
+              </text>
+              <text
+                x="300"
+                y="313"
+                text-anchor="middle"
+                fill="#f44747"
+                font-size="10"
+                font-family="monospace"
+              >
+                (Dynamic Fast-Flux Traffic Diversion Keys)
+              </text>
+            </g>
+
+            <!-- L4: Compromised Victim systems -->
+            <g id="node-l4">
+              <rect
+                x="50"
+                y="395"
+                width="500"
+                height="60"
+                rx="6"
+                fill="#252526"
+                stroke="#4fc1ff"
+                stroke-width="2.5"
+              ></rect>
+              <text
+                x="300"
+                y="418"
+                text-anchor="middle"
+                fill="#ffffff"
+                font-size="13.5"
+                font-family="monospace"
+                font-weight="bold"
+                letter-spacing="0.5"
+              >
+                L4: COMPROMISED DEFENSIVE WORKSTATIONS
+              </text>
+              <text
+                x="120"
+                y="440"
+                text-anchor="middle"
+                fill="#4fc1ff"
+                font-size="11"
+                font-family="monospace"
+                font-weight="bold"
+              >
+                ● EXFILTRAN FORWARD
+              </text>
+              <text
+                x="450"
+                y="440"
+                text-anchor="middle"
+                fill="#a3e635"
+                font-size="11"
+                font-family="monospace"
+                font-weight="bold"
+              >
+                STREAM STATUS: ACTIVE
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script>
+      const infoBox = document.getElementById("info-overlay");
+
+      // Define exfiltration pathways (UPWARD blue) and commanding pathways (DOWNWARD red)
+      const pathways = [
+        // Upward Exfiltration paths
+        { from: { x: 300, y: 415 }, to: { x: 300, y: 302 }, color: "#4fc1ff" }, // L4 -> L3
+        { from: { x: 300, y: 280 }, to: { x: 132, y: 198 }, color: "#4fc1ff" }, // L3 -> Slack
+        { from: { x: 300, y: 280 }, to: { x: 300, y: 198 }, color: "#4fc1ff" }, // L3 -> Google Drive
+        { from: { x: 300, y: 280 }, to: { x: 468, y: 198 }, color: "#4fc1ff" }, // L3 -> Dropbox
+        { from: { x: 132, y: 148 }, to: { x: 300, y: 67 }, color: "#4fc1ff" }, // Slack -> L1
+        { from: { x: 300, y: 148 }, to: { x: 300, y: 67 }, color: "#4fc1ff" }, // Google Drive -> L1
+        { from: { x: 468, y: 148 }, to: { x: 300, y: 67 }, color: "#4fc1ff" }, // Dropbox -> L1
+
+        // Downward Command paths
+        { from: { x: 300, y: 67 }, to: { x: 132, y: 148 }, color: "#f44747" }, // L1 -> Slack
+        { from: { x: 300, y: 67 }, to: { x: 300, y: 148 }, color: "#f44747" }, // L1 -> Google Drive
+        { from: { x: 300, y: 67 }, to: { x: 468, y: 148 }, color: "#f44747" }, // L1 -> Dropbox
+        { from: { x: 132, y: 198 }, to: { x: 300, y: 280 }, color: "#f44747" }, // Slack -> L3
+        { from: { x: 300, y: 198 }, to: { x: 300, y: 280 }, color: "#f44747" }, // Google Drive -> L3
+        { from: { x: 468, y: 198 }, to: { x: 300, y: 280 }, color: "#f44747" }, // Dropbox -> L3
+        { from: { x: 300, y: 302 }, to: { x: 300, y: 415 }, color: "#f44747" }, // L3 -> L4
+      ];
+
+      // Spawn persistent data packets that cycle fluidly along paths
+      let packets = [
+        { pathIndex: 0, progress: 0.0, speed: 0.012 },
+        { pathIndex: 1, progress: 0.3, speed: 0.015 },
+        { pathIndex: 2, progress: 0.6, speed: 0.011 },
+        { pathIndex: 3, progress: 0.1, speed: 0.014 },
+        { pathIndex: 4, progress: 0.5, speed: 0.013 },
+        { pathIndex: 5, progress: 0.8, speed: 0.016 },
+        { pathIndex: 6, progress: 0.2, speed: 0.012 },
+        { pathIndex: 7, progress: 0.0, speed: 0.015 },
+        { pathIndex: 8, progress: 0.4, speed: 0.013 },
+        { pathIndex: 9, progress: 0.7, speed: 0.017 },
+        { pathIndex: 10, progress: 0.1, speed: 0.014 },
+        { pathIndex: 11, progress: 0.5, speed: 0.016 },
+        { pathIndex: 12, progress: 0.9, speed: 0.011 },
+        { pathIndex: 13, progress: 0.3, speed: 0.015 },
+      ];
+
+      function animatePackets() {
+        const group = document.getElementById("packets-group");
+        if (!group) return;
+        group.innerHTML = "";
+
+        packets.forEach((p) => {
+          p.progress += p.speed;
+          if (p.progress >= 1.0) {
+            p.progress = 0.0;
+          }
+
+          const path = pathways[p.pathIndex];
+          const x = path.from.x + (path.to.x - path.from.x) * p.progress;
+          const y = path.from.y + (path.to.y - path.from.y) * p.progress;
+
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          circle.setAttribute("cx", x);
+          circle.setAttribute("cy", y);
+          circle.setAttribute("r", "5");
+          circle.setAttribute("fill", path.color);
+          circle.setAttribute("filter", "url(#glow)");
+          group.appendChild(circle);
+        });
+
+        requestAnimationFrame(animatePackets);
+      }
+
+      const cloudsList = ["Slack", "Google Drive", "Dropbox"];
+      let loopIndex = 0;
+      let archLoopTimer = null;
+      let userClickedCloud = false;
+
+      function selectCloud(p) {
+        // Reset borders
+        document.getElementById("rect-slack").setAttribute("stroke", "#3e3e42");
+        document.getElementById("rect-slack").setAttribute("fill", "#1e1e1e");
+        document.getElementById("rect-drive").setAttribute("stroke", "#3e3e42");
+        document.getElementById("rect-drive").setAttribute("fill", "#1e1e1e");
+        document
+          .getElementById("rect-dropbox")
+          .setAttribute("stroke", "#3e3e42");
+        document.getElementById("rect-dropbox").setAttribute("fill", "#1e1e1e");
+
+        // Highlight matching
+        if (p === "Slack" || p === "SLACK") {
+          document
+            .getElementById("rect-slack")
+            .setAttribute("stroke", "#4fc1ff");
+          document
+            .getElementById("rect-slack")
+            .setAttribute("fill", "rgba(79, 193, 255, 0.15)");
+        } else if (p === "Google Drive" || p === "GOOGLE DRIVE") {
+          document
+            .getElementById("rect-drive")
+            .setAttribute("stroke", "#4fc1ff");
+          document
+            .getElementById("rect-drive")
+            .setAttribute("fill", "rgba(79, 193, 255, 0.15)");
+        } else if (p === "Dropbox" || p === "DROPBOX") {
+          document
+            .getElementById("rect-dropbox")
+            .setAttribute("stroke", "#4fc1ff");
+          document
+            .getElementById("rect-dropbox")
+            .setAttribute("fill", "rgba(79, 193, 255, 0.15)");
+        }
+
+        // infoBox.innerHTML = `<strong>Selected C2 Service: ${p.toUpperCase()} API</strong><br>Compromised payloads send RC4 encrypted chunks inside nested HTTP POST values on legitimate ${p} links. Traditional ingress filters cannot identify exfiltration bytes dynamically.`;
+      }
+
+      function forceSelectCloud(p) {
+        userClickedCloud = true; // Pause automated loop on user selection
+        selectCloud(p);
+      }
+
+      function startArchRotation() {
+        if (archLoopTimer) clearInterval(archLoopTimer);
+        archLoopTimer = setInterval(() => {
+          if (userClickedCloud) return;
+          loopIndex = (loopIndex + 1) % cloudsList.length;
+          selectCloud(cloudsList[loopIndex]);
+        }, 3200);
+      }
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        userClickedCloud = false;
+        selectCloud("Slack");
+        startArchRotation();
+      });
+
+      // Start animations and looping controllers
+      selectCloud("Slack");
+      startArchRotation();
+      animatePackets();
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab active"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

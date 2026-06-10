@@ -1,0 +1,946 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeware Portal - Stage 1: Genesis &amp; Evolution Flow</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#0B0E14] text-[#E0E0E0] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Top Header -->
+    <header
+      class="flex flex-col border-b border-[#30363D] bg-[#161B22] sticky top-0 z-50"
+    >
+      <div
+        class="py-5 w-full px-6 md:px-12 flex items-center justify-between gap-4"
+      >
+        <div class="flex-1 flex items-center">
+          <a
+            href="../../index.html"
+            class="font-mono text-lg font-medium font-bold px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] hover:border-[#58A6FF] hover:text-[#58A6FF] transition-all rounded"
+          >
+            ← INDEX
+          </a>
+        </div>
+        <!-- Logo -->
+        <a
+          href="../../index.html"
+          class="text-2xl md:text-3xl font-black font-mono tracking-tight text-white hover:opacity-80 transition-opacity select-none shrink-0 uppercase"
+        >
+          VIBEWARE PORTAL
+          <span
+            class="text-[#f44747] font-semibold text-lg font-medium border border-[#f44747]/30 px-2 py-1 rounded ml-1 bg-[#f44747]/10"
+            >TTP: APT36</span
+          >
+        </a>
+        <div class="flex-grow flex-1 flex items-center justify-end">
+          <span
+            class="font-mono text-lg font-medium font-bold text-[#8B949E] bg-[#0D1117] border border-[#30363D] px-4 py-1.5 rounded"
+          >
+            STAGE 1 / 10
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-[4px] bg-[#0D1117] w-full">
+        <div class="h-full bg-[#58A6FF]" style="width: 10%"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main
+      class="flex-grow flex items-start justify-center w-full py-8 px-6 md:px-12 overflow-y-auto"
+    >
+      <section class="slide-view w-full max-w-6xl">
+        <div class="border-b border-[#30363D] pb-4 mb-8">
+          <span
+            class="font-mono text-lg font-medium font-bold px-3 py-1.5 bg-[#161B22] border border-[#30363D] text-[#ce9178] rounded"
+          >
+            STAGE 1: ORIGIN DETAILS, PATHS &amp; MULTIPLIER
+          </span>
+          <h2
+            class="text-3xl md:text-4xl font-black text-white mt-3 tracking-tight uppercase font-mono"
+          >
+            Vibeware Genesis, Evolution Flow &amp; Capability Simulation
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left side: Interactive SVG Concept Mindmap -->
+          <div
+            class="lg:col-span-7 p-6 border border-[#30363D] bg-[#161B22] rounded-xl flex flex-col justify-between min-h-[560px]"
+          >
+            <div>
+              <div
+                class="flex items-center justify-between border-b border-[#30363D] pb-3 mb-4"
+              >
+                <span
+                  class="text-lg font-medium font-mono font-bold tracking-widest text-[#4ec9b0] uppercase"
+                  >VIBEWARE CONCEPT BLUEPRINT</span
+                >
+                <button
+                  id="btn-replay-mindmap"
+                  class="font-mono text-[10px] font-bold px-2 py-1 bg-[#30363D] hover:bg-[#007acc] text-[#8B949E] hover:text-white rounded transition-colors uppercase cursor-pointer select-none"
+                >
+                  ⚡ Replay Map
+                </button>
+              </div>
+
+              <!-- Main SVG Canvas -->
+              <div
+                class="w-full flex items-center justify-center relative overflow-hidden bg-[#0D1117] border border-[#30363D] rounded-xl mb-4"
+                style="min-height: 440px"
+              >
+                <svg
+                  id="mindmap-svg"
+                  class="w-full h-full min-h-[420px] cursor-grab active:cursor-grabbing select-none"
+                  viewBox="0 0 720 500"
+                  xmlns="http://www.w3.org/2000/svg"
+                >
+                  <defs>
+                    <filter
+                      id="glow"
+                      x="-20%"
+                      y="-20%"
+                      width="100%"
+                      height="140%"
+                    >
+                      <feGaussianBlur stdDeviation="4" result="blur" />
+                      <feComposite
+                        in="SourceGraphic"
+                        in2="blur"
+                        operator="over"
+                      />
+                    </filter>
+                  </defs>
+                  <g id="viewport-group">
+                    <g id="links-group"></g>
+                    <g id="nodes-group"></g>
+                  </g>
+                </svg>
+              </div>
+
+              <div
+                id="genesis-flow-details"
+                class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl text-lg font-medium leading-relaxed text-[#8B949E] font-mono min-h-[100px]"
+              >
+                Live operational capability analysis and tactical threat vector
+                mapped highlights.
+              </div>
+            </div>
+          </div>
+
+          <!-- Right side: Operator Capability Multiplier -->
+          <div
+            class="lg:col-span-5 p-6 border border-[#30363D] bg-[#161B22] rounded-xl flex flex-col justify-between min-h-[560px]"
+          >
+            <div>
+              <div
+                class="flex items-center gap-3 mb-5 border-b border-[#30363D] pb-3"
+              >
+                <span class="text-2xl">🎛️</span>
+                <h3
+                  class="text-lg font-medium font-mono uppercase tracking-widest text-[#ce9178] font-bold"
+                >
+                  operator capability multiplier
+                </h3>
+              </div>
+
+              <!-- Range 1 -->
+              <div class="space-y-2 mb-6">
+                <div
+                  class="flex justify-between items-center text-lg font-medium font-mono"
+                >
+                  <span class="text-[#8B949E]">Human Operator Skill:</span>
+                  <span
+                    id="label-operator-skill"
+                    class="text-white font-bold uppercase text-[#58A6FF]"
+                  ></span>
+                </div>
+                <input
+                  id="range-operator-skill"
+                  type="range"
+                  min="1"
+                  max="3"
+                  value="2"
+                  class="w-full cursor-pointer accent-[#58A6FF]"
+                />
+                <div
+                  class="flex justify-between text-[11px] text-[#8B949E] font-mono"
+                >
+                  <span>Novice (No Coding)</span>
+                  <span>Mid-Tier Red Team</span>
+                  <span>Elite Cyber Operator</span>
+                </div>
+              </div>
+
+              <!-- Range 2 -->
+              <div class="space-y-2 mb-6">
+                <div
+                  class="flex justify-between items-center text-lg font-medium font-mono"
+                >
+                  <span class="text-[#8B949E]">AI Augmentation Level:</span>
+                  <span
+                    id="label-ai-support"
+                    class="text-white font-bold uppercase text-[#4ec9b0]"
+                  ></span>
+                </div>
+                <input
+                  id="range-ai-support"
+                  type="range"
+                  min="1"
+                  max="3"
+                  value="3"
+                  class="w-full cursor-pointer accent-[#4ec9b0]"
+                />
+                <div
+                  class="flex justify-between text-[11px] text-[#8B949E] font-mono"
+                >
+                  <span>1. Reference Only</span>
+                  <span>2. Copilot Auto</span>
+                  <span>3. Frontier Models</span>
+                </div>
+              </div>
+
+              <!-- Combined Sim metrics -->
+              <div class="grid grid-cols-2 gap-4 mt-6">
+                <div
+                  class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl text-center"
+                >
+                  <div
+                    class="text-lg font-medium text-[#8B949E] font-mono uppercase"
+                  >
+                    Develop Time Frame
+                  </div>
+                  <div
+                    id="sim-dev-time"
+                    class="text-lg font-medium font-bold text-white mt-1.5 font-mono"
+                  ></div>
+                </div>
+                <div
+                  class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl text-center"
+                >
+                  <div
+                    class="text-lg font-medium text-[#8B949E] font-mono uppercase"
+                  >
+                    Sophistication index
+                  </div>
+                  <div class="flex items-center justify-center gap-2 mt-1.5">
+                    <span
+                      id="sim-power-pct"
+                      class="text-lg font-medium font-bold text-[#ce9178] font-mono"
+                    ></span>
+                    <div
+                      class="w-20 h-2.5 bg-[#30363D] rounded overflow-hidden"
+                    >
+                      <div
+                        id="sim-power-bar"
+                        class="h-full bg-[#ce9178] transition-all duration-300"
+                      ></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div
+              class="p-4 bg-[#0D1117] border border-[#30363D] rounded-xl mt-6"
+            >
+              <div
+                class="text-lg font-medium text-[#8B949E] font-mono uppercase mb-1"
+              >
+                Assisted Evasion Outcome
+              </div>
+              <div
+                id="sim-output-evasive"
+                class="text-lg font-medium text-[#8B949E] leading-relaxed font-mono min-h-[44px]"
+              ></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation tabs -->
+
+    <!-- Interactive Script -->
+    <script>
+      // Concept Mindmap Data
+      const treeData = {
+        center: {
+          x: 360,
+          y: 250,
+          text: "VIBEWARE",
+          color: "#f44747",
+          detail:
+            "<strong>Vibeware Hub:</strong> The paradigm hub where prompt loops and developer sessions program active, dynamic and evasion-capable cyber exploits.",
+        },
+        branches: [
+          {
+            title: "Gen Mechanisms",
+            x: 190,
+            y: 140,
+            color: "#ce9178",
+            detail:
+              "<strong>Gen Mechanisms:</strong> Adversary LLM interfaces (custom web services, prompt suites, automated scripts) to synthesize code assemblies under vibe coding patterns.",
+            children: ["WormGPT", "FraudGPT", "Local LLMs", "Jailbreaks"],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+          {
+            title: "Payload Types",
+            x: 190,
+            y: 360,
+            color: "#4fc1ff",
+            detail:
+              "<strong>Payload Types:</strong> Dynamic output constructs including custom remote access trojans (RATs), credential capture agents, or multiplatform scripts.",
+            children: [
+              "Custom RAT",
+              "Cred Stealers",
+              "Android APK",
+              "Go Assemblies",
+            ],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+          {
+            title: "Delivery Paths",
+            x: 530,
+            y: 160,
+            color: "#4ec9b0",
+            detail:
+              "<strong>Delivery Paths:</strong> Tactical pathways masking target code inside digital documents, deepfake communications, or steganographic image containers.",
+            children: [
+              "Spear Phishing",
+              "Deepfake Calls",
+              "LSB Steganology",
+              "Fake DOCX/PDF",
+            ],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+          {
+            title: "Evasion Specs",
+            x: 530,
+            y: 360,
+            color: "#b5cea8",
+            detail:
+              "<strong>Evasion Specs:</strong> Methods used to bypass host scans: polymorphic compilers, inline noise padding, sandbox detection and keyhook delays.",
+            children: [
+              "Compiler Poly",
+              "Noisy Padding",
+              "Sandbox Escape",
+              "Delay Loops",
+            ],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+          {
+            title: "Host Targets",
+            x: 360,
+            y: 120,
+            color: "#f44747",
+            detail:
+              "<strong>Host Targets:</strong> Strategically profiled sovereign sectors, ministries, diplomatic vectors and defense domains monitored under APT36 operations.",
+            children: [
+              "Gov Ministries",
+              "MoD",
+              "DRDO Research",
+              "Diplomatic MEA",
+            ],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+          {
+            title: "Cloud C2 Link",
+            x: 360,
+            y: 405,
+            color: "#007acc",
+            detail:
+              "<strong>Cloud C2 Link:</strong> Outbound communications disguised inside mundane service APIs (Google comments, Slack webhooks, Telegram bots, Dropbox APIs).",
+            children: ["Slack Hooks", "G-Drive", "Cloud APIs", "Telegram Bots"],
+            sweep: Math.PI / 1.5,
+            childDist: 85,
+          },
+        ],
+      };
+
+      const svgNodes = document.getElementById("nodes-group");
+      const svgLinks = document.getElementById("links-group");
+      const detailBox = document.getElementById("genesis-flow-details");
+
+      let loopTimer = null;
+      let currentIndex = -1;
+      let userInteracting = false;
+      let branchGroups = [];
+
+      function drawMindmap() {
+        if (!svgNodes || !svgLinks) return;
+        svgNodes.innerHTML = "";
+        svgLinks.innerHTML = "";
+        branchGroups = [];
+
+        // Center Node connections first
+        treeData.branches.forEach((br, bIdx) => {
+          const path = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "path",
+          );
+          path.setAttribute(
+            "d",
+            `M ${treeData.center.x} ${treeData.center.y} Q ${(treeData.center.x + br.x) / 2} ${(treeData.center.y + br.y) / 2} ${br.x} ${br.y}`,
+          );
+          path.setAttribute("stroke", br.color);
+          path.setAttribute("stroke-width", "3");
+          path.setAttribute("fill", "none");
+          path.setAttribute("opacity", "0");
+          path.setAttribute("stroke-dasharray", "1000");
+          path.setAttribute("stroke-dashoffset", "1000");
+          svgLinks.appendChild(path);
+
+          // Animate line connection
+          setTimeout(() => {
+            path.style.transition =
+              "stroke-dashoffset 0.8s ease-out, opacity 0.4s";
+            path.setAttribute("opacity", "0.55");
+            path.setAttribute("stroke-dashoffset", "0");
+          }, bIdx * 100);
+
+          const currentBranchChildren = [];
+
+          // Leaf components (Sub-children link lines and nodes)
+          br.children.forEach((child, cIdx) => {
+            const sweep = br.sweep || Math.PI / 1.5;
+            const baseAngle = Math.atan2(
+              br.y - treeData.center.y,
+              br.x - treeData.center.x,
+            );
+            const angle =
+              (cIdx / (br.children.length - 1 || 1)) * sweep - sweep / 2;
+
+            const childDistance = br.childDist || 80;
+            const dx = Math.cos(angle + baseAngle) * childDistance;
+            const dy = Math.sin(angle + baseAngle) * childDistance;
+            const cx = br.x + dx;
+            const cy = br.y + dy;
+
+            const childLine = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "line",
+            );
+            childLine.setAttribute("x1", br.x);
+            childLine.setAttribute("y1", br.y);
+            childLine.setAttribute("x2", cx);
+            childLine.setAttribute("y2", cy);
+            childLine.setAttribute("stroke", br.color);
+            childLine.setAttribute("stroke-width", "1.5");
+            childLine.setAttribute("stroke-dasharray", "4 2");
+            childLine.setAttribute("opacity", "0");
+            svgLinks.appendChild(childLine);
+
+            setTimeout(
+              () => {
+                childLine.style.transition = "opacity 0.6s";
+                childLine.setAttribute("opacity", "0.5");
+              },
+              bIdx * 120 + 300,
+            );
+
+            // Child Node Group
+            const gChild = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "g",
+            );
+            gChild.setAttribute("transform", `translate(${cx}, ${cy})`);
+            gChild.setAttribute("class", "cursor-pointer group");
+
+            const cCircle = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "circle",
+            );
+            cCircle.setAttribute("r", "5");
+            cCircle.setAttribute("fill", br.color);
+            cCircle.setAttribute("stroke", "#111");
+            cCircle.setAttribute("stroke-width", "1");
+            gChild.appendChild(cCircle);
+
+            const cText = document.createElementNS(
+              "http://www.w3.org/2000/svg",
+              "text",
+            );
+            cText.setAttribute("y", "14");
+            cText.setAttribute("text-anchor", "middle");
+            cText.setAttribute("fill", "#8B949E");
+            cText.setAttribute("font-size", "10");
+            cText.setAttribute("font-family", "monospace");
+            cText.setAttribute("font-weight", "600");
+            cText.textContent = child;
+            gChild.appendChild(cText);
+
+            currentBranchChildren.push({
+              circle: cCircle,
+              text: cText,
+              name: child,
+            });
+
+            gChild.addEventListener("mouseenter", () => {
+              userInteracting = true;
+              highlightChild(cCircle, cText, child, br.title);
+            });
+            gChild.addEventListener("mouseleave", () => {
+              userInteracting = false;
+              resetChild(cCircle, cText);
+            });
+
+            svgNodes.appendChild(gChild);
+          });
+
+          // Store groups to manage autoplay triggers
+          branchGroups.push({
+            br,
+            children: currentBranchChildren,
+            highlight: () => {
+              brRect.setAttribute("fill", br.color);
+              brText.setAttribute("fill", "#111111");
+              if (detailBox) {
+                detailBox.innerHTML = `${br.detail}<br><br><span class="text-[#4ec9b0] font-bold font-mono text-lg font-medium">▸ Threat Indicator Active and Modeled</span>`;
+              }
+              currentBranchChildren.forEach((child) => {
+                child.circle.setAttribute("r", "8");
+                child.text.setAttribute("fill", "#ffffff");
+                child.text.setAttribute("font-weight", "900");
+              });
+            },
+            reset: () => {
+              brRect.setAttribute("fill", "#161B22");
+              brText.setAttribute("fill", br.color);
+              currentBranchChildren.forEach((child) => {
+                child.circle.setAttribute("r", "5");
+                child.text.setAttribute("fill", "#8B949E");
+                child.text.setAttribute("font-weight", "600");
+              });
+            },
+          });
+        });
+
+        // Center Node Render
+        const centerGroup = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "g",
+        );
+        centerGroup.setAttribute(
+          "transform",
+          `translate(${treeData.center.x}, ${treeData.center.y})`,
+        );
+        centerGroup.setAttribute("class", "cursor-pointer");
+
+        const pulseRad = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle",
+        );
+        pulseRad.setAttribute("r", "30");
+        pulseRad.setAttribute("fill", treeData.center.color);
+        pulseRad.setAttribute("opacity", "0.2");
+        pulseRad.setAttribute("class", "animate-pulse");
+        centerGroup.appendChild(pulseRad);
+
+        const centerCircle = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "circle",
+        );
+        centerCircle.setAttribute("r", "22");
+        centerCircle.setAttribute("fill", treeData.center.color);
+        centerGroup.appendChild(centerCircle);
+
+        const centerText = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "text",
+        );
+        centerText.setAttribute("text-anchor", "middle");
+        centerText.setAttribute("dy", "5");
+        centerText.setAttribute("fill", "#ffffff");
+        centerText.setAttribute("font-family", "monospace");
+        centerText.setAttribute("font-size", "11");
+        centerText.setAttribute("font-weight", "900");
+        centerText.textContent = treeData.center.text;
+        centerGroup.appendChild(centerText);
+
+        centerGroup.addEventListener("mouseenter", () => {
+          userInteracting = true;
+          if (detailBox) detailBox.innerHTML = treeData.center.detail;
+          pulseRad.setAttribute("r", "36");
+        });
+        centerGroup.addEventListener("mouseleave", () => {
+          userInteracting = false;
+          pulseRad.setAttribute("r", "30");
+        });
+        svgNodes.appendChild(centerGroup);
+
+        // Render Branch Boxes
+        treeData.branches.forEach((br, idx) => {
+          const gBr = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "g",
+          );
+          gBr.setAttribute("transform", `translate(${br.x}, ${br.y})`);
+          gBr.setAttribute("class", "cursor-pointer");
+
+          const brRect = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "rect",
+          );
+          brRect.setAttribute("x", "-64");
+          brRect.setAttribute("y", "-14");
+          brRect.setAttribute("width", "128");
+          brRect.setAttribute("height", "28");
+          brRect.setAttribute("rx", "4");
+          brRect.setAttribute("fill", "#161B22");
+          brRect.setAttribute("stroke", br.color);
+          brRect.setAttribute("stroke-width", "2");
+          brRect.setAttribute("opacity", "0");
+          brRect.style.transition = "opacity 0.4s ease-out, fill 0.2s";
+          gBr.appendChild(brRect);
+
+          const brText = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text",
+          );
+          brText.setAttribute("text-anchor", "middle");
+          brText.setAttribute("dy", "4");
+          brText.setAttribute("fill", br.color);
+          brText.setAttribute("font-size", "10.5");
+          brText.setAttribute("font-family", "monospace");
+          brText.setAttribute("font-weight", "bold");
+          brText.textContent = br.title;
+          brText.style.transition = "fill 0.2s";
+          gBr.appendChild(brText);
+
+          setTimeout(
+            () => {
+              brRect.setAttribute("opacity", "1");
+            },
+            idx * 100 + 100,
+          );
+
+          gBr.addEventListener("mouseenter", () => {
+            userInteracting = true;
+            brText.setAttribute("fill", "#111111");
+            brRect.setAttribute("fill", br.color);
+            if (detailBox) detailBox.innerHTML = br.detail;
+          });
+          gBr.addEventListener("mouseleave", () => {
+            userInteracting = false;
+            brText.setAttribute("fill", br.color);
+            brRect.setAttribute("fill", "#161B22");
+          });
+
+          // Link to automatic loops
+          branchGroups[idx].rect = brRect;
+          branchGroups[idx].text = brText;
+
+          svgNodes.appendChild(gBr);
+        });
+      }
+
+      function highlightChild(circle, text, childName, parentName) {
+        text.setAttribute("fill", "#ffffff");
+        text.setAttribute("font-weight", "900");
+        circle.setAttribute("r", "8");
+        if (detailBox) {
+          detailBox.innerHTML = `<strong>${childName} component</strong>: Directly supports operations inside the <em>${parentName}</em> payload lifecycle. Built and configured dynamically using frontier model prompt guidelines.`;
+        }
+      }
+
+      function resetChild(circle, text) {
+        text.setAttribute("fill", "#8B949E");
+        text.setAttribute("font-weight", "600");
+        circle.setAttribute("r", "5");
+      }
+
+      function startAutomatedCycle() {
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = setInterval(() => {
+          if (userInteracting) return;
+
+          if (currentIndex !== -1 && branchGroups[currentIndex]) {
+            branchGroups[currentIndex].reset();
+          }
+
+          currentIndex = (currentIndex + 1) % (branchGroups.length + 1);
+
+          if (currentIndex < branchGroups.length) {
+            branchGroups[currentIndex].highlight();
+          } else {
+            if (detailBox) detailBox.innerHTML = treeData.center.detail;
+          }
+        }, 3400);
+      }
+
+      const replayBtn = document.getElementById("btn-replay-mindmap");
+      if (replayBtn) {
+        replayBtn.addEventListener("click", () => {
+          currentIndex = -1;
+          drawMindmap();
+          startAutomatedCycle();
+        });
+      }
+
+      // Initial draw
+      drawMindmap();
+      startAutomatedCycle();
+
+      // Multiplier Simulator Mapping
+      const rangeSkill = document.getElementById("range-operator-skill");
+      const rangeAug = document.getElementById("range-ai-support");
+
+      function updateSimulator() {
+        if (!rangeSkill || !rangeAug) return;
+
+        const skill = parseInt(rangeSkill.value, 10);
+        const support = parseInt(rangeAug.value, 10);
+
+        // Update Skill Label
+        const labelSkill = document.getElementById("label-operator-skill");
+        if (labelSkill) {
+          if (skill === 1) labelSkill.innerText = "Novice (Script Kiddie)";
+          else if (skill === 2) labelSkill.innerText = "Moderately Skilled";
+          else labelSkill.innerText = "Elite Cyber Operator";
+        }
+
+        // Update AI Support Label
+        const labelSupport = document.getElementById("label-ai-support");
+        if (labelSupport) {
+          if (support === 1) labelSupport.innerText = "1. Reference Code Only";
+          else if (support === 2)
+            labelSupport.innerText = "2. Copilot Autocomplete";
+          else labelSupport.innerText = "3. Unrestricted Frontier LLMs";
+        }
+
+        // Update Dev timeframe
+        const devTimeEl = document.getElementById("sim-dev-time");
+        if (devTimeEl) {
+          if (support === 1) {
+            if (skill === 1) devTimeEl.innerText = "3-4 Weeks";
+            else if (skill === 2) devTimeEl.innerText = "10-14 Days";
+            else devTimeEl.innerText = "3-5 Days";
+          } else if (support === 2) {
+            if (skill === 1) devTimeEl.innerText = "1-2 Weeks";
+            else if (skill === 2) devTimeEl.innerText = "3-5 Days";
+            else devTimeEl.innerText = "1-2 Days";
+          } else {
+            if (skill === 1) devTimeEl.innerText = "12 Hours";
+            else if (skill === 2) devTimeEl.innerText = "3-4 Hours";
+            else devTimeEl.innerText = "Under 1 Hour";
+          }
+        }
+
+        // Update Sophistication index calculation
+        const basePower = skill * 18;
+        const aiMult = support === 1 ? 5 : support === 2 ? 15 : 45;
+        const powerValue = Math.min(basePower + aiMult, 100);
+
+        const powerBar = document.getElementById("sim-power-bar");
+        if (powerBar) {
+          powerBar.style.width = powerValue + "%";
+        }
+        const powerPct = document.getElementById("sim-power-pct");
+        if (powerPct) {
+          powerPct.innerText = powerValue + "%";
+        }
+
+        // Update Assisted Evasion Outcome
+        const outEvasive = document.getElementById("sim-output-evasive");
+        if (outEvasive) {
+          if (support === 1) {
+            outEvasive.innerText =
+              "Traditional hardcoded variables and simple hex encodings only. Blocked immediately by standard static endpoint and file signatures.";
+          } else if (support === 2) {
+            outEvasive.innerText =
+              "Standard XOR-keys or Base64 encoding. May temporarily pass trivial heuristics, but gets terminated quickly under behavioral analysis filters.";
+          } else {
+            outEvasive.innerText =
+              "Advanced AI-guided variable randomizers, inline padding mutation and steganographic wrappers. Challenges traditional scans by assembling a distinct file hash per campaign target.";
+          }
+        }
+      }
+
+      if (rangeSkill && rangeAug) {
+        rangeSkill.addEventListener("input", updateSimulator);
+        rangeAug.addEventListener("input", updateSimulator);
+        updateSimulator();
+      }
+
+      // Smooth custom Zoom/Pan logic for the mindmap SVG
+      (function () {
+        const svgElement = document.getElementById("mindmap-svg");
+        const viewportGroup = document.getElementById("viewport-group");
+        if (!svgElement || !viewportGroup) return;
+
+        let isDragging = false;
+        let startX, startY;
+        let translateX = 0;
+        let translateY = 0;
+        let scale = 1;
+
+        function updateTransform() {
+          viewportGroup.setAttribute(
+            "transform",
+            `translate(${translateX}, ${translateY}) scale(${scale})`,
+          );
+        }
+
+        svgElement.addEventListener("mousedown", (e) => {
+          // Only initiate panning if we're not clicking on interactive buttons
+          if (e.target.tagName === "button" || e.target.closest("button"))
+            return;
+          isDragging = true;
+          svgElement.style.cursor = "grabbing";
+          startX = e.clientX - translateX;
+          startY = e.clientY - translateY;
+        });
+
+        window.addEventListener("mousemove", (e) => {
+          if (!isDragging) return;
+          translateX = e.clientX - startX;
+          translateY = e.clientY - startY;
+          updateTransform();
+        });
+
+        window.addEventListener("mouseup", () => {
+          if (isDragging) {
+            isDragging = false;
+            svgElement.style.cursor = "grab";
+          }
+        });
+
+        svgElement.addEventListener(
+          "wheel",
+          (e) => {
+            e.preventDefault();
+            const zoomIntensity = 0.05;
+            const rect = svgElement.getBoundingClientRect();
+            const mouseX = e.clientX - rect.left;
+            const mouseY = e.clientY - rect.top;
+
+            const zoomFactor =
+              e.deltaY < 0 ? 1 + zoomIntensity : 1 - zoomIntensity;
+            const newScale = Math.max(0.4, Math.min(3.5, scale * zoomFactor));
+
+            translateX = mouseX - (mouseX - translateX) * (newScale / scale);
+            translateY = mouseY - (mouseY - translateY) * (newScale / scale);
+            scale = newScale;
+
+            updateTransform();
+          },
+          { passive: false },
+        );
+      })();
+    </script>
+
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab active" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

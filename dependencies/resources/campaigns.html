@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeware Portal - Stage 8: APT36 Active Intel &amp; Cloud C2</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body class="min-h-screen bg-[#0B0E14] text-[#E0E0E0] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]">
+    
+    <!-- Top Header -->
+    <header class="flex flex-col border-b border-[#30363D] bg-[#161B22] sticky top-0 z-50">
+      <div class="py-5 w-full px-6 md:px-12 flex items-center justify-between gap-4">
+        <div class="flex-1 flex items-center">
+          <a href="../../index.html" class="font-mono text-lg font-medium font-bold px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] hover:border-[#58A6FF] hover:text-[#58A6FF] transition-all rounded">
+            ← INDEX
+          </a>
+        </div>
+        <!-- Logo -->
+        <a href="../../index.html" class="text-2xl md:text-3xl font-black font-mono tracking-tight text-white hover:opacity-80 transition-opacity select-none shrink-0 uppercase">
+          VIBEWARE PORTAL <span class="text-[#f44747] font-semibold text-lg font-medium border border-[#f44747]/30 px-2 py-1 rounded ml-1 bg-[#f44747]/10">TTP: APT36</span>
+        </a>
+        <div class="flex-grow flex-1 flex items-center justify-end">
+          <span class="font-mono text-lg font-medium font-bold text-[#8B949E] bg-[#0D1117] border border-[#30363D] px-4 py-1.5 rounded">
+            STAGE 8 / 10
+          </span>
+        </div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-[4px] bg-[#0D1117] w-full">
+        <div class="h-full bg-[#58A6FF]" style="width: 80%;"></div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-grow flex items-start justify-center w-full py-8 px-6 md:px-12 overflow-y-auto">
+      <section class="slide-view w-full max-w-6xl">
+        <div class="border-b border-[#30363D] pb-3 mb-8">
+          <span class="font-mono text-lg font-medium font-bold px-3 py-1.5 bg-[#161B22] border border-[#30363D] text-[#f44747] rounded">
+            STAGE 8: APT36 ACTIVE INTELLIGENCE
+          </span>
+          <h2 class="text-3xl md:text-4xl font-black text-white mt-3 tracking-tight uppercase font-mono">
+            Transparent Tribe APT36 Case File &amp; Cloud C2
+          </h2>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Left side weaponry choice -->
+          <div class="lg:col-span-5 flex flex-col gap-5">
+            <div class="p-6 border border-[#30363D] bg-[#161B22] rounded-xl animate-fade-in">
+              <h3 class="text-lg font-medium font-mono uppercase tracking-wider text-[#ce9178] mb-4 font-bold">Active Spyware Arsenal</h3>
+              <div class="space-y-3" id="apt-arsenal-container">
+                <!-- Button 1 -->
+                <button data-weapon="elizarat" class="weapon-btn w-full text-left p-4 border border-[#30363D] bg-[#0D1117] rounded-xl transition-all font-mono cursor-pointer flex justify-between items-center group">
+                  <div>
+                    <span class="text-lg font-medium font-bold text-white uppercase block">ElizaRAT Spyware</span>
+                    <span class="text-lg font-medium text-[#8B949E] mt-0.5 block">Slack Webhook channel relay</span>
+                  </div>
+                  <span class="text-lg font-medium text-[#58A6FF] shrink-0 font-bold">ACTIVE ▸</span>
+                </button>
+                <!-- Button 2 -->
+                <button data-weapon="caprarat" class="weapon-btn w-full text-left p-4 border border-[#30363D] bg-[#0D1117] rounded-xl transition-all font-mono cursor-pointer flex justify-between items-center group opacity-60 hover:opacity-100">
+                  <div>
+                    <span class="text-lg font-medium font-bold text-white uppercase block">CapraRAT Android</span>
+                    <span class="text-lg font-medium text-[#8B949E] mt-0.5 block">Telegram bot API exfiltration</span>
+                  </div>
+                  <span class="text-lg font-medium text-[#58A6FF] shrink-0 font-bold">SELECT ▸</span>
+                </button>
+                <!-- Button 3 -->
+                <button data-weapon="crimsonrat" class="weapon-btn w-full text-left p-4 border border-[#30363D] bg-[#0D1117] rounded-xl transition-all font-mono cursor-pointer flex justify-between items-center group opacity-60 hover:opacity-100">
+                  <div>
+                    <span class="text-lg font-medium font-bold text-white uppercase block">CrimsonRAT Trojan</span>
+                    <span class="text-lg font-medium text-[#8B949E] mt-0.5 block">Google comments backdoor channels</span>
+                  </div>
+                  <span class="text-lg font-medium text-[#58A6FF] shrink-0 font-bold">SELECT ▸</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Kill chain interactives -->
+            <div class="p-6 border border-[#30363D] bg-[#161B22] rounded-xl">
+              <h3 class="text-lg font-medium font-mono uppercase tracking-wider text-[#9d9d9d] mb-4 font-bold">APT36 Cloud-API Kill Chain</h3>
+              <div class="flex gap-3 overflow-x-auto pb-1" id="apt-killchain-buttons">
+                <button data-chain="lure" class="chain-btn text-sm font-mono px-4 py-2 border border-[#30363D] bg-[#0D1117] text-white font-bold rounded-lg cursor-pointer">Lure Phase</button>
+                <button data-chain="unpack" class="chain-btn text-sm font-mono px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] rounded-lg cursor-pointer">Unpacking</button>
+                <button data-chain="exfil" class="chain-btn text-sm font-mono px-4 py-2 border border-[#30363D] bg-[#0D1117] text-[#8B949E] rounded-lg cursor-pointer">Exfil Pipeline</button>
+              </div>
+              <div id="apt-killchain-brief" class="mt-4 p-4 bg-[#0D1117] border border-[#30363D] rounded-lg text-lg font-medium leading-relaxed font-mono text-[#8B949E]">
+                Calibrated tactical cyber kill chain checkpoints.
+              </div>
+            </div>
+          </div>
+
+          <!-- Terminals exfiltrator RHS -->
+          <div class="lg:col-span-7 p-6 border border-[#30363D] bg-[#0c0d12] rounded-xl font-mono text-lg font-medium flex flex-col justify-between min-h-[500px]">
+            <div>
+              <div class="flex items-center justify-between border-b border-[#30363D] pb-3 mb-4">
+                <span class="text-[#f44747] font-bold">C2_EXFILTRATION_ACTIVITY_RELAY</span>
+                <span class="bg-[#f44747]/10 text-[#f44747] px-3 py-1 rounded text-lg font-medium font-bold tracking-widest border border-[#f44747]/20 uppercase">TARGET ENGAGED</span>
+              </div>
+
+              <!-- Brief Info -->
+              <div class="mb-4">
+                <span id="apt-terminal-weapon-class" class="text-white font-bold block text-lg font-medium uppercase">ELIZARAT SPYWARE TOOLKIT</span>
+                <p id="apt-terminal-weapon-desc" class="text-[#8B949E] mt-1.5 leading-relaxed text-lg font-medium">Exfiltrates sensitive Indian Government files specifically targeting military coordinates.</p>
+              </div>
+
+              <!-- Metrics inside C2 -->
+              <div class="grid grid-cols-2 gap-4 mb-4 text-lg font-medium">
+                <div class="p-3 bg-[#0d1117] border border-[#30363D] rounded-lg">
+                  <span class="text-[#8B949E] block uppercase text-[10px]">Proxy C2 Path:</span>
+                  <span id="apt-metric-c2" class="text-white font-bold block truncate mt-1">https://slack.api/webhooks/x8...</span>
+                </div>
+                <div class="p-3 bg-[#0d1117] border border-[#30363D] rounded-lg">
+                  <span class="text-[#8B949E] block uppercase text-[10px]">Target Country / Code:</span>
+                  <span id="apt-metric-ai" class="text-white font-bold block truncate mt-1">Indian MoD / DRDO Endpoints</span>
+                </div>
+              </div>
+
+              <!-- Live Dynamic SVG -->
+              <div class="mb-4 p-5 bg-[#0d1117] border border-[#30363D] rounded-xl relative overflow-hidden flex flex-col items-center">
+                <span class="text-[10px] font-mono text-[#555558] uppercase align-self-start mb-3 self-start font-bold">LIVE THREAT TOPOLOGY BLUEPRINT</span>
+                
+                <svg id="c2-topology-svg" class="w-full h-28" viewBox="0 0 500 100" xmlns="http://www.w3.org/2000/svg">
+                  <!-- Connection Lines / Paths -->
+                  <path d="M 120,50 H 223" stroke="#30363D" stroke-width="2" stroke-dasharray="6,4" />
+                  <path d="M 335,50 H 380" stroke="#30363D" stroke-width="2" stroke-dasharray="6,4" />
+                  
+                  <!-- Traveling Packets -->
+                  <circle id="packet-host-to-proxy" cx="120" cy="50" r="5" fill="#f44747" opacity="0"></circle>
+                  <circle id="packet-proxy-to-actor" cx="230" cy="50" r="5" fill="#58A6FF" opacity="0"></circle>
+
+                  <!-- Node 1: Victim -->
+                  <g transform="translate(10, 25)">
+                    <rect x="0" y="0" width="110" height="50" rx="10" fill="#161B22" stroke="#f44747" stroke-width="1.5" />
+                    <text x="55" y="20" fill="#F8F9FA" font-size="9" font-family="monospace" text-anchor="middle" font-weight="bold">TARGET HOST</text>
+                    <text x="55" y="34" fill="#8B949E" font-size="7" font-family="monospace" text-anchor="middle">DRDO_ENDPOINT</text>
+                    <circle cx="55" cy="42" r="2.5" fill="#f44747" class="animate-pulse" />
+                  </g>
+
+                  <!-- Node 2: Cloud proxy API -->
+                  <g transform="translate(225, 25)">
+                    <rect x="0" y="0" width="110" height="50" rx="10" fill="#161B22" stroke="#30363D" stroke-width="1.5" />
+                    <text x="55" y="20" fill="#F8F9FA" font-size="9" font-family="monospace" text-anchor="middle" font-weight="bold">CLOUD PROXY</text>
+                    <text x="55" y="34" fill="#58A6FF" font-size="7" font-family="monospace" text-anchor="middle" id="svg-node-proxy-lbl">SLACK_API</text>
+                    <polygon points="51,39 59,39 55,45" fill="#58A6FF" />
+                  </g>
+
+                  <!-- Node 3: Adversary APT36 server -->
+                  <g transform="translate(380, 25)">
+                    <rect x="0" y="0" width="110" height="50" rx="10" fill="#161B22" stroke="#BC8CFF" stroke-width="1.5" />
+                    <text x="55" y="20" fill="#F8F9FA" font-size="9" font-family="monospace" text-anchor="middle" font-weight="bold">APT36 C2</text>
+                    <text x="55" y="34" fill="#BC8CFF" font-size="7" font-family="monospace" text-anchor="middle">TRANSPARENT</text>
+                    <rect x="52" y="39" width="6" height="6" fill="#BC8CFF" />
+                  </g>
+                </svg>
+              </div>
+            </div>
+
+            <!-- Pre Console sniffer logs -->
+            <div class="flex-grow flex flex-col min-h-[160px] mb-4">
+              <span class="text-[#8B949E] mb-1 uppercase text-[10px] font-bold">C2 Traffic Sniffer Log Output</span>
+              <pre id="apt-terminal-output" class="flex-grow p-4 bg-[#050608] border border-[#30363D] rounded-xl text-[#ce9178] overflow-y-auto whitespace-pre-wrap leading-relaxed font-mono text-lg font-medium max-h-[200px]">
+[STBY] Covert C2 exfiltration capture engine standby. Click sniffer button to launch capture.</pre>
+            </div>
+
+            <button id="btn-trigger-exfil" class="w-full py-3.5 font-bold font-mono text-lg font-medium uppercase bg-[#f44747]/20 text-[#f44747] border border-[#f44747]/30 hover:bg-[#f44747]/30 rounded-lg cursor-pointer transition-colors flex items-center justify-center gap-2 select-none">
+              <span>Execute Exfiltration Sniffer</span>
+            </button>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Bottom Navigation tabs -->
+        
+
+    <!-- Interactive script -->
+    <script>
+      const WEAPON_REGISTRY = {
+        elizarat: {
+          title: "ElizaRAT Spyware Toolkit",
+          desc: "Identified specifically in 2024 campaigns targeting Indian Government defense sectors. Leverages Slack webhook structures as secondary channels to hide C2 instructions.",
+          c2url: "https://slack.api/webhooks/T01E/B02M/xZ9...",
+          target: "MoD / DRDO Windows Hosts",
+          proxyLabel: "SLACK_API",
+          snifferLogs: [
+            "[SNIFF] Packet captured over Secure TCP/443 Endpoint.",
+            "[INFO] Target: MoD_Endpoint_DRDO_802",
+            "[POST] Payload sends system profile over Webhook channel...",
+            "[DATA] { \"client\": \"DRDO_PC_04\", \"exfil\": \"DRDO_Projects_Aviation_2025.zip\" }",
+            "[SYSTEM_RELAY] Proxy Slack API returns response code: 200 OK. Transfer complete."
+          ]
+        },
+        caprarat: {
+          title: "CapraRAT Android Backdoor",
+          desc: "An aggressive mobile surveillance tool targeting Indian security personal. Concealed inside legitimate applications, capturing audio, GPS coordinate databases, and SMS lists.",
+          c2url: "https://api.telegram.org/bot72618:AAFd9...",
+          target: "Android Smart Endpoints",
+          proxyLabel: "TELEGRAM_API",
+          snifferLogs: [
+            "[SNIFF] Establishing secure connection with cloud bot proxies...",
+            "[INFO] Capture sequence: Live coordinate registry logs.",
+            "[SEND] POST: /bot72618/sendMessage -> Exfiltrating call history...",
+            "[DATA] Phone records: MEA_Advisory_Staff (Call duration: 184s)",
+            "[SYSTEM_RELAY] Telegram cloud gateway confirms packet received: Success."
+          ]
+        },
+        crimsonrat: {
+          title: "CrimsonRAT Trojan Backdoor",
+          desc: "The primary administrative Trojan vector utilized by Transparent Tribe. Generates comprehensive file execution backdoors with commands exfiltrated over standard cloud comentario comments.",
+          c2url: "https://docs.google.com/comments/d/18H3...",
+          target: "Target MEA / Defense Servers",
+          proxyLabel: "GOOGLE_DRIVE",
+          snifferLogs: [
+            "[SNIFF] Inspecting file komment channels for hidden payload instruction keys...",
+            "[INFO] Found administrative commenting stream... Decoding base64 data wrapper.",
+            "[EXEC] Received Command instruction: CMD_EXE_FILE_HARVESTER",
+            "[SEND] Syncing back comment stream metadata index block...",
+            "[SYSTEM_RELAY] Command exfiltration executed successfully."
+          ]
+        }
+      };
+
+      const CHAIN_BRIEFS = {
+        lure: "<strong>Lure Phase Strategy:</strong> Threat actors distribute pristine spear-phishing lures (purported Indian Defense briefings) containing malicious compressed attachments.",
+        unpack: "<strong>Unpacking & Execution:</strong> Dynamic unpacking loops bypass traditional runtime detection, spawning silent keyhooks and process listeners inside memory matrices.",
+        exfil: "<strong>Exfiltration Vector:</strong> Rather than contacting unrecognized domain servers, the payload routes Government data over trusted Slack or Telegram proxies."
+      };
+
+      let activeWeapon = "elizarat";
+      const weaponBtns = document.querySelectorAll("[data-weapon]");
+      const chainBtns = document.querySelectorAll("[data-chain]");
+
+      const termClass = document.getElementById("apt-terminal-weapon-class");
+      const termDesc = document.getElementById("apt-terminal-weapon-desc");
+      const metricC2 = document.getElementById("apt-metric-c2");
+      const metricAi = document.getElementById("apt-metric-ai");
+      const proxyLabel = document.getElementById("svg-node-proxy-lbl");
+      const snifferOutput = document.getElementById("apt-terminal-output");
+      const btnExfil = document.getElementById("btn-trigger-exfil");
+
+      const packet1 = document.getElementById("packet-host-to-proxy");
+      const packet2 = document.getElementById("packet-proxy-to-actor");
+
+      function loadWeapon(key) {
+        const data = WEAPON_REGISTRY[key];
+        if (!data) return;
+
+        activeWeapon = key;
+
+        // Reset highlights
+        weaponBtns.forEach(btn => {
+          btn.classList.add("opacity-60");
+        });
+
+        const activeBtn = document.querySelector(`[data-weapon="${key}"]`);
+        if (activeBtn) activeBtn.classList.remove("opacity-60");
+
+        // Swap texts
+        if (termClass) termClass.innerText = data.title;
+        if (termDesc) termDesc.innerText = data.desc;
+        if (metricC2) {
+          metricC2.innerText = data.c2url;
+          metricC2.title = data.c2url;
+        }
+        if (metricAi) metricAi.innerText = data.target;
+        if (proxyLabel) proxyLabel.textContent = data.proxyLabel;
+
+        // Reset log screen
+        if (snifferOutput) {
+          snifferOutput.innerText = `[STANDBY] Target configured -> Ready to capture ${data.proxyLabel} exfiltration logs...`;
+          snifferOutput.style.color = "#ce9178";
+        }
+      }
+
+      weaponBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          const weapon = btn.getAttribute("data-weapon");
+          loadWeapon(weapon);
+        });
+      });
+
+      // Chain Details on click
+      const briefBox = document.getElementById("apt-killchain-brief");
+      chainBtns.forEach(btn => {
+        btn.addEventListener("click", () => {
+          // Reset highlights
+          chainBtns.forEach(b => {
+            b.classList.remove("text-white", "border-[#58A6FF]");
+            b.classList.add("text-[#8B949E]");
+          });
+
+          // Highlight
+          btn.classList.remove("text-[#8B949E]");
+          btn.classList.add("text-white", "border-[#58A6FF]");
+
+          const id = btn.getAttribute("data-chain");
+          if (briefBox && CHAIN_BRIEFS[id]) {
+            briefBox.innerHTML = CHAIN_BRIEFS[id];
+          }
+        });
+      });
+
+      // Exfiltration animation & log printer
+      let logPrinterTimer = null;
+      function executeExfilSniffer() {
+        if (logPrinterTimer) {
+          clearInterval(logPrinterTimer);
+          packet1.setAttribute("opacity", "0");
+          packet2.setAttribute("opacity", "0");
+        }
+
+        btnExfil.disabled = true;
+        btnExfil.innerText = "⏳ CAPTURING PACKETS...";
+        btnExfil.classList.add("opacity-50");
+
+        if (snifferOutput) {
+          snifferOutput.innerText = "[SNIFFER BOOT] Intercepting secure TCP ports on client device...\\n";
+          snifferOutput.style.color = "#a6e22e";
+        }
+
+        const data = WEAPON_REGISTRY[activeWeapon];
+        let idx = 0;
+
+        // Start traveling packet 1 (Host -> Proxy)
+        packet1.setAttribute("opacity", "1");
+        packet1.setAttribute("cx", "120");
+
+        let packet1Pos = 120;
+        const p1Interval = setInterval(() => {
+          packet1Pos += 8;
+          packet1.setAttribute("cx", packet1Pos);
+          if (packet1Pos >= 230) {
+            clearInterval(p1Interval);
+            packet1.setAttribute("opacity", "0");
+            
+            // Start traveling packet 2 (Proxy -> Actor)
+            packet2.setAttribute("opacity", "1");
+            packet2.setAttribute("cx", "230");
+
+            let packet2Pos = 230;
+            const p2Interval = setInterval(() => {
+              packet2Pos += 8;
+              packet2.setAttribute("cx", packet2Pos);
+              if (packet2Pos >= 380) {
+                clearInterval(p2Interval);
+                packet2.setAttribute("opacity", "0");
+              }
+            }, 30);
+          }
+        }, 30);
+
+        logPrinterTimer = setInterval(() => {
+          if (idx < data.snifferLogs.length) {
+            snifferOutput.innerText += data.snifferLogs[idx] + "\n";
+            idx++;
+          } else {
+            clearInterval(logPrinterTimer);
+            btnExfil.disabled = false;
+            btnExfil.innerText = "Execute Exfiltration Sniffer";
+            btnExfil.classList.remove("opacity-50");
+          }
+        }, 800);
+      }
+
+      btnExfil.addEventListener("click", executeExfilSniffer);
+
+      // Default load Chain hook Lure
+      if (chainBtns[0]) chainBtns[0].click();
+      loadWeapon("elizarat");
+    </script>
+
+      <script src="../assets/ai-analyst.js"></script>
+      
+    <nav class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40" role="navigation" aria-label="Slide navigation">
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1">🧠 01 MINDMAP</a>
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1">🧬 02 ECOSYSTEM</a>
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1">⚙️ 03 PIPELINE</a>
+      <a href="04_Vibeware_vs_Traditional_Malware.html" class="bottom-nav-tab" data-phase="1">⚖️ 04 VS TRAD</a>
+      <a href="05_AI_Steganography_Delivery.html" class="bottom-nav-tab" data-phase="1">🖼️ 05 STEG DELIVERY</a>
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2">📅 06 TIMELINE</a>
+      <a href="07_APT36_Malware_Arsenal.html" class="bottom-nav-tab" data-phase="2">📱 07 ARSENAL</a>
+      <a href="08_Cloud_API_C2_Architecture.html" class="bottom-nav-tab" data-phase="2">☁️ 08 C2 ARCH</a>
+      <a href="09_APT36_MITRE_Mapping.html" class="bottom-nav-tab" data-phase="2">🎯 09 MITRE</a>
+      <a href="10_AI_Augmented_Kill_Chain.html" class="bottom-nav-tab" data-phase="3">🛡️ 10 KILL CHAIN</a>
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3">📊 11 TAXONOMY</a>
+      <a href="12_Attribution_Erosion.html" class="bottom-nav-tab" data-phase="3">🧩 12 EROSION</a>
+      <a href="13_Threat_Intelligence_Cycle.html" class="bottom-nav-tab" data-phase="3">🔄 13 INTEL CYCLE</a>
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4">🎛️ 14 ASSEMBLER</a>
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4">🎯 15 SANDBOX</a>
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4">⚖️ 16 PARADIGM</a>
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4">⚡ 17 VELOCITY</a>
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5">🛡️ 18 ZERO TRUST</a>
+      <a href="15_Vibeware_Defensive_Comparison.html" class="bottom-nav-tab" data-phase="5">⚡ 19 DEF COMP</a>
+      <a href="campaigns.html" class="bottom-nav-tab active" data-phase="5">📱 20 CAMPAIGN</a>
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5">🛡️ 21 DEFENSE</a>
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5">📚 22 REFERENCES</a>
+    </nav>
+</body>
+</html>

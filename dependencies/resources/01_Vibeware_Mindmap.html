@@ -1,0 +1,468 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>01. Vibeware Concept Mindmap</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]">
+    
+    <!-- Header -->
+    <header class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50">
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded">
+          ← PORTAL DIRECTORY
+        </a>
+        <h1 class="text-xl font-bold font-mono tracking-tight text-white uppercase">
+          01. Vibeware Concept Mindmap
+        </h1>
+        <button id="btn-replay" class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase">
+          🔄 Replay Animation
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6">
+        
+        <!-- Left Panel - Flow Container/Info -->
+        <div class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6">
+          <div>
+            <span class="text-lg font-medium font-mono font-bold tracking-widest text-[#4ec9b0] uppercase">VISUALISATION 01</span>
+            <h2 class="text-2xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight">CONCEPT MINDMAP</h2>
+            <p class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-6">
+              AI-assisted malware (Vibeware) relies on continuous structural dynamic expansion. This interactive map displays the central operational branches of generative payloads.
+            </p>
+            <div class="p-4 bg-[#1e1e1e] border border-[#3e3e42] rounded font-mono text-lg font-medium text-[#ce9178] leading-relaxed mb-3">
+              <span class="font-bold text-white block mb-1">💡 ANALYST NOTES</span>
+              Observe how branches dynamically originate from the central LLM engine. Hover/Click elements to dive into the tactical mechanisms.
+            </div>
+          </div>
+          <div id="info-overlay" class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[120px] flex items-center">
+            Click any active node to inspect core capabilities and attribution indicators.
+          </div>
+        </div>
+ 
+        <!-- Right Panel - Live Interactive Tree Canvas -->
+        <div class="lg:w-2/3 flex items-center justify-center relative overflow-hidden bg-[#1a1a1c] border border-[#3e3e42] rounded" style="min-height: 520px;">
+          <svg id="mindmap-svg" class="w-full h-full min-h-[500px] cursor-grab active:cursor-grabbing select-none" viewBox="0 0 720 500" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+                <feGaussianBlur stdDeviation="3" result="blur"/>
+                <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+              </filter>
+            </defs>
+            <g id="viewport-group">
+              <g id="links-group"></g>
+              <g id="nodes-group"></g>
+            </g>
+          </svg>
+        </div>
+ 
+      </div>
+    </main>
+ 
+    <!-- Bottom CWE Hub Tracker -->
+        
+ 
+    <script>
+      const treeData = {
+        center: { x: 360, y: 250, text: "VIBEWARE", color: "#f44747", detail: "Vibeware acts as the focal transition point where prompt loops program live cyber exploits." },
+        branches: [
+          {
+            title: "Gen Mechanisms", x: 190, y: 140, color: "#ce9178", 
+            detail: "AI-native tools used by adversaries to synthesise source arrays.",
+            children: ["WormGPT", "FraudGPT", "Host-Local LLM", "Bypass Prompts"],
+            sweep: Math.PI / 1.5,
+            childDist: 85
+          },
+          {
+            title: "Payload Types", x: 190, y: 360, color: "#4fc1ff",
+            detail: "Diverse architecture output of compiled exploits.",
+            children: ["Custom RAT", "Credential Stealer", "Android APK", "Go/Rust Scripts"],
+            sweep: Math.PI / 1.5,
+            childDist: 85
+          },
+          {
+            title: "Delivery", x: 530, y: 140, color: "#4ec9b0",
+            detail: "Tactical delivery models targeting strategic personnel.",
+            children: ["Spear Phishing", "Deepfake Call", "Watering Hole", "Fake DOCX PDF"],
+            sweep: Math.PI / 1.5,
+            childDist: 85
+          },
+          {
+            title: "Evasion", x: 530, y: 360, color: "#b5cea8",
+            detail: "Operational methodologies validating security bypasses.",
+            children: ["LSB Steg", "Development Poly", "Sandbox Bypass", "Inline Obfuscation"],
+            sweep: Math.PI / 1.5,
+            childDist: 85
+          },
+          {
+            title: "Targets", x: 360, y: 95, color: "#f44747",
+            detail: "High-value sovereign domains probed via C2.",
+            children: ["Gov Ministry", "Defence/MoD", "DRDO Research", "Diplomatic MEA"],
+            sweep: Math.PI / 3.2, // Tighter sweep prevents overlapping the left/right branches!
+            childDist: 75
+          },
+          {
+            title: "Cloud C2", x: 360, y: 405, color: "#007acc",
+            detail: "Web-API channels masquerading as corporate routines.",
+            children: ["Slack Webhook", "Google COMMENTS", "Dropbox APIs", "Telegram Bot"],
+            sweep: Math.PI / 3.2, // Tighter sweep prevents overlapping the left/right branches!
+            childDist: 75
+          }
+        ]
+      };
+ 
+      const svgNodes = document.getElementById("nodes-group");
+      const svgLinks = document.getElementById("links-group");
+      const infoBox = document.getElementById("info-overlay");
+ 
+      let loopTimer = null;
+      let currentIndex = -1;
+      let userInteracting = false;
+      let branchGroups = [];
+ 
+      function drawMindmap() {
+        svgNodes.innerHTML = "";
+        svgLinks.innerHTML = "";
+        branchGroups = [];
+ 
+        // Render links with stroke dashboards
+        treeData.branches.forEach((br, bIdx) => {
+          const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
+          path.setAttribute("d", `M ${treeData.center.x} ${treeData.center.y} Q ${(treeData.center.x + br.x)/2} ${(treeData.center.y + br.y)/2} ${br.x} ${br.y}`);
+          path.setAttribute("stroke", br.color);
+          path.setAttribute("stroke-width", "3.5");
+          path.setAttribute("fill", "none");
+          path.setAttribute("opacity", "0");
+          path.setAttribute("stroke-dasharray", "1000");
+          path.setAttribute("stroke-dashoffset", "1000");
+          svgLinks.appendChild(path);
+ 
+          // Animate line growth
+          setTimeout(() => {
+            path.style.transition = "stroke-dashoffset 1s ease-out, opacity 0.5s";
+            path.setAttribute("opacity", "0.65");
+            path.setAttribute("stroke-dashoffset", "0");
+          }, bIdx * 120);
+ 
+          const currentBranchChildren = [];
+ 
+          // Sub-children links and leaves
+          br.children.forEach((child, cIdx) => {
+            const sweep = br.sweep || (Math.PI / 1.5);
+            const baseAngle = Math.atan2(br.y - treeData.center.y, br.x - treeData.center.x);
+            const angle = (cIdx / (br.children.length - 1 || 1)) * sweep - (sweep / 2);
+            
+            // offset vector outward
+            const childDistance = br.childDist || 80;
+            const dx = Math.cos(angle + baseAngle) * childDistance;
+            const dy = Math.sin(angle + baseAngle) * childDistance;
+            const cx = br.x + dx;
+            const cy = br.y + dy;
+ 
+            const childLine = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            childLine.setAttribute("x1", br.x);
+            childLine.setAttribute("y1", br.y);
+            childLine.setAttribute("x2", cx);
+            childLine.setAttribute("y2", cy);
+            childLine.setAttribute("stroke", br.color);
+            childLine.setAttribute("stroke-width", "2");
+            childLine.setAttribute("stroke-dasharray", "5 3");
+            childLine.setAttribute("opacity", "0");
+            svgLinks.appendChild(childLine);
+ 
+            setTimeout(() => {
+              childLine.style.transition = "opacity 0.8s";
+              childLine.setAttribute("opacity", "0.6");
+            }, bIdx * 150 + 350);
+ 
+            // Child Node
+            const gChild = document.createElementNS("http://www.w3.org/2000/svg", "g");
+            gChild.setAttribute("transform", `translate(${cx}, ${cy})`);
+            gChild.setAttribute("class", "cursor-pointer group");
+            
+            const cCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+            cCircle.setAttribute("r", "6");
+            cCircle.setAttribute("fill", br.color);
+            cCircle.setAttribute("stroke", "#111");
+            cCircle.setAttribute("stroke-width", "1.5");
+            gChild.appendChild(cCircle);
+ 
+            const cText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+            cText.setAttribute("y", "15");
+            cText.setAttribute("text-anchor", "middle");
+            cText.setAttribute("fill", "#b5b5b5");
+            cText.setAttribute("font-size", "11.5");
+            cText.setAttribute("font-family", "monospace");
+            cText.setAttribute("font-weight", "600");
+            cText.textContent = child;
+            gChild.appendChild(cText);
+ 
+            currentBranchChildren.push({ circle: cCircle, text: cText, name: child });
+ 
+            gChild.addEventListener("mouseenter", () => {
+              userInteracting = true;
+              highlightChild(cCircle, cText, child, br.title);
+            });
+            gChild.addEventListener("mouseleave", () => {
+              userInteracting = false;
+              resetChild(cCircle, cText);
+            });
+ 
+            svgNodes.appendChild(gChild);
+          });
+ 
+          // Store branch elements for the automatic loop highlights
+          branchGroups.push({
+            br,
+            children: currentBranchChildren,
+            highlight: () => {
+              brRect.setAttribute("fill", br.color);
+              brText.setAttribute("fill", "#111111");
+              infoBox.innerHTML = `<strong>${br.title}</strong>:<br>${br.detail}<br><br><span class="text-[#4ec9b0] font-bold">Status: Synchronized via generative models</span>`;
+              currentBranchChildren.forEach(child => {
+                child.circle.setAttribute("r", "9");
+                child.text.setAttribute("fill", "#ffffff");
+                child.text.setAttribute("font-weight", "900");
+              });
+            },
+            reset: () => {
+              brRect.setAttribute("fill", "#252526");
+              brText.setAttribute("fill", br.color);
+              currentBranchChildren.forEach(child => {
+                child.circle.setAttribute("r", "6");
+                child.text.setAttribute("fill", "#b5b5b5");
+                child.text.setAttribute("font-weight", "600");
+              });
+            }
+          });
+        });
+ 
+        // Center Node
+        const centerGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+        centerGroup.setAttribute("transform", `translate(${treeData.center.x}, ${treeData.center.y})`);
+        centerGroup.setAttribute("class", "cursor-pointer");
+ 
+        const pulseRad = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        pulseRad.setAttribute("r", "32");
+        pulseRad.setAttribute("fill", treeData.center.color);
+        pulseRad.setAttribute("opacity", "0.25");
+        pulseRad.setAttribute("class", "animate-pulse");
+        centerGroup.appendChild(pulseRad);
+ 
+        const centerCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+        centerCircle.setAttribute("r", "25");
+        centerCircle.setAttribute("fill", treeData.center.color);
+        centerGroup.appendChild(centerCircle);
+ 
+        const centerText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+        centerText.setAttribute("text-anchor", "middle");
+        centerText.setAttribute("dy", "5");
+        centerText.setAttribute("fill", "#ffffff");
+        centerText.setAttribute("font-family", "monospace");
+        centerText.setAttribute("font-size", "13");
+        centerText.setAttribute("font-weight", "900");
+        centerText.textContent = treeData.center.text;
+        centerGroup.appendChild(centerText);
+ 
+        centerGroup.addEventListener("mouseenter", () => {
+          userInteracting = true;
+          infoBox.innerText = treeData.center.detail;
+          pulseRad.setAttribute("r", "38");
+        });
+        centerGroup.addEventListener("mouseleave", () => {
+          userInteracting = false;
+          pulseRad.setAttribute("r", "32");
+        });
+        svgNodes.appendChild(centerGroup);
+ 
+        // Branch Nodes
+        treeData.branches.forEach((br, idx) => {
+          const gBr = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          gBr.setAttribute("transform", `translate(${br.x}, ${br.y})`);
+          gBr.setAttribute("class", "cursor-pointer");
+ 
+          const brRect = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+          brRect.setAttribute("x", "-70");
+          brRect.setAttribute("y", "-16");
+          brRect.setAttribute("width", "140");
+          brRect.setAttribute("height", "32");
+          brRect.setAttribute("rx", "3");
+          brRect.setAttribute("fill", "#252526");
+          brRect.setAttribute("stroke", br.color);
+          brRect.setAttribute("stroke-width", "2.5");
+          brRect.setAttribute("opacity", "0");
+          brRect.style.transition = "opacity 0.5s ease-out, fill 0.3s";
+          gBr.appendChild(brRect);
+ 
+          const brText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+          brText.setAttribute("text-anchor", "middle");
+          brText.setAttribute("dy", "5");
+          brText.setAttribute("fill", br.color);
+          brText.setAttribute("font-size", "12");
+          brText.setAttribute("font-family", "monospace");
+          brText.setAttribute("font-weight", "bold");
+          brText.textContent = br.title;
+          brText.style.transition = "fill 0.3s";
+          gBr.appendChild(brText);
+ 
+          setTimeout(() => {
+            brRect.setAttribute("opacity", "1");
+          }, idx * 120 + 150);
+ 
+          gBr.addEventListener("mouseenter", () => {
+            userInteracting = true;
+            brText.setAttribute("fill", "#111111");
+            brRect.setAttribute("fill", br.color);
+            infoBox.innerText = br.detail;
+          });
+          gBr.addEventListener("mouseleave", () => {
+            userInteracting = false;
+            brText.setAttribute("fill", br.color);
+            brRect.setAttribute("fill", "#252526");
+          });
+ 
+          // link references
+          branchGroups[idx].rect = brRect;
+          branchGroups[idx].text = brText;
+ 
+          svgNodes.appendChild(gBr);
+        });
+      }
+ 
+      function highlightChild(circle, text, childName, parentName) {
+        text.setAttribute("fill", "#ffffff");
+        text.setAttribute("font-weight", "900");
+        circle.setAttribute("r", "10");
+        infoBox.innerHTML = `<strong>${childName}</strong> Component: Directly supports the outer perimeter of <em>${parentName}</em> payload synthesis.`;
+      }
+ 
+      function resetChild(circle, text) {
+        text.setAttribute("fill", "#b5b5b5");
+        text.setAttribute("font-weight", "600");
+        circle.setAttribute("r", "6");
+      }
+ 
+      // Automated Loop Cycle Highlight
+      function startAutomatedCycle() {
+        if (loopTimer) clearInterval(loopTimer);
+        loopTimer = setInterval(() => {
+          if (userInteracting) return; // Wait if user is hovering
+ 
+          // Reset previous
+          if (currentIndex !== -1 && branchGroups[currentIndex]) {
+            branchGroups[currentIndex].reset();
+          }
+ 
+          // Advance index
+          currentIndex = (currentIndex + 1) % (branchGroups.length + 1);
+ 
+          if (currentIndex < branchGroups.length) {
+            // Highlight a branch
+            branchGroups[currentIndex].highlight();
+          } else {
+            // Highlight center element
+            infoBox.innerText = treeData.center.detail;
+          }
+        }, 3200);
+      }
+ 
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        currentIndex = -1;
+        drawMindmap();
+        startAutomatedCycle();
+      });
+ 
+       drawMindmap();
+       startAutomatedCycle();
+
+       // Smooth custom Zoom/Pan logic for the mindmap SVG
+       (function() {
+         const svgElement = document.getElementById("mindmap-svg");
+         const viewportGroup = document.getElementById("viewport-group");
+         if (!svgElement || !viewportGroup) return;
+
+         let isDragging = false;
+         let startX, startY;
+         let translateX = 0;
+         let translateY = 0;
+         let scale = 1;
+
+         function updateTransform() {
+           viewportGroup.setAttribute("transform", `translate(${translateX}, ${translateY}) scale(${scale})`);
+         }
+
+         svgElement.addEventListener("mousedown", (e) => {
+           if (e.target.tagName === "button" || e.target.closest("button")) return;
+           isDragging = true;
+           svgElement.style.cursor = "grabbing";
+           startX = e.clientX - translateX;
+           startY = e.clientY - translateY;
+         });
+
+         window.addEventListener("mousemove", (e) => {
+           if (!isDragging) return;
+           translateX = e.clientX - startX;
+           translateY = e.clientY - startY;
+           updateTransform();
+         });
+
+         window.addEventListener("mouseup", () => {
+           if (isDragging) {
+             isDragging = false;
+             svgElement.style.cursor = "grab";
+           }
+         });
+
+         svgElement.addEventListener("wheel", (e) => {
+           e.preventDefault();
+           const zoomIntensity = 0.05;
+           const rect = svgElement.getBoundingClientRect();
+           const mouseX = e.clientX - rect.left;
+           const mouseY = e.clientY - rect.top;
+
+           const zoomFactor = e.deltaY < 0 ? (1 + zoomIntensity) : (1 - zoomIntensity);
+           const newScale = Math.max(0.4, Math.min(3.5, scale * zoomFactor));
+
+           translateX = mouseX - (mouseX - translateX) * (newScale / scale);
+           translateY = mouseY - (mouseY - translateY) * (newScale / scale);
+           scale = newScale;
+
+           updateTransform();
+         }, { passive: false });
+       })();
+     </script>
+      <script src="../assets/ai-analyst.js"></script>
+      
+    <nav class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40" role="navigation" aria-label="Slide navigation">
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab active" data-phase="1">🧠 01 MINDMAP</a>
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1">🧬 02 ECOSYSTEM</a>
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1">⚙️ 03 PIPELINE</a>
+      <a href="04_Vibeware_vs_Traditional_Malware.html" class="bottom-nav-tab" data-phase="1">⚖️ 04 VS TRAD</a>
+      <a href="05_AI_Steganography_Delivery.html" class="bottom-nav-tab" data-phase="1">🖼️ 05 STEG DELIVERY</a>
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2">📅 06 TIMELINE</a>
+      <a href="07_APT36_Malware_Arsenal.html" class="bottom-nav-tab" data-phase="2">📱 07 ARSENAL</a>
+      <a href="08_Cloud_API_C2_Architecture.html" class="bottom-nav-tab" data-phase="2">☁️ 08 C2 ARCH</a>
+      <a href="09_APT36_MITRE_Mapping.html" class="bottom-nav-tab" data-phase="2">🎯 09 MITRE</a>
+      <a href="10_AI_Augmented_Kill_Chain.html" class="bottom-nav-tab" data-phase="3">🛡️ 10 KILL CHAIN</a>
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3">📊 11 TAXONOMY</a>
+      <a href="12_Attribution_Erosion.html" class="bottom-nav-tab" data-phase="3">🧩 12 EROSION</a>
+      <a href="13_Threat_Intelligence_Cycle.html" class="bottom-nav-tab" data-phase="3">🔄 13 INTEL CYCLE</a>
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4">🎛️ 14 ASSEMBLER</a>
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4">🎯 15 SANDBOX</a>
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4">⚖️ 16 PARADIGM</a>
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4">⚡ 17 VELOCITY</a>
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5">🛡️ 18 ZERO TRUST</a>
+      <a href="15_Vibeware_Defensive_Comparison.html" class="bottom-nav-tab" data-phase="5">⚡ 19 DEF COMP</a>
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5">📱 20 CAMPAIGN</a>
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5">🛡️ 21 DEFENSE</a>
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5">📚 22 REFERENCES</a>
+    </nav>
+</body>
+</html>

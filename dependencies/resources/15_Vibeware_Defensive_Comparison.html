@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>15. Vibeware Defensive Comparison</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          15. Defensive Posture Comparison
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#ce9178] hover:bg-[#ce9178]/80 text-white rounded transition-colors uppercase"
+        >
+          📊 Recalibrate metrics
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col gap-6"
+      >
+        <!-- Header text -->
+        <div class="border-b border-[#3e3e42] pb-4">
+          <span
+            class="text-lg font-medium font-mono font-bold tracking-widest text-[#f44747] uppercase"
+            >VISUALISATION 15</span
+          >
+          <h2
+            class="text-5xl font-black text-white mt-1 font-mono uppercase tracking-tight"
+          >
+            DEFENSIVE POSTURE CHART
+          </h2>
+          <p
+            class="text-lg font-medium text-[#9d9d9d] mt-1 font-mono leading-relaxed"
+          >
+            Examines the operational and economic shift introduced by offensive
+            Generative AI channels. Select any variables below to load active
+            comparisons.
+          </p>
+        </div>
+
+        <!-- Comparative Interactive grid -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 items-stretch">
+          <!-- Category list -->
+          <div class="space-y-3 flex flex-col justify-center">
+            <button
+              class="w-full p-4 border border-[#3e3e42] bg-[#1e1e1e] hover:border-[#4fc1ff] text-left rounded cursor-pointer var-row active"
+              data-id="0"
+            >
+              <span
+                class="font-mono text-lg font-medium font-bold text-[#4fc1ff] block mb-1"
+                >METRIC 1</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase block"
+                >Detection Difficulty</span
+              >
+            </button>
+            <button
+              class="w-full p-4 border border-[#3e3e42] bg-[#1e1e1e] hover:border-[#4fc1ff] text-left rounded cursor-pointer var-row"
+              data-id="1"
+            >
+              <span
+                class="font-mono text-lg font-medium font-bold text-[#ce9178] block mb-1"
+                >METRIC 2</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase block"
+                >Attribution Difficulty</span
+              >
+            </button>
+            <button
+              class="w-full p-4 border border-[#3e3e42] bg-[#1e1e1e] hover:border-[#4fc1ff] text-left rounded cursor-pointer var-row"
+              data-id="2"
+            >
+              <span
+                class="font-mono text-lg font-medium font-bold text-[#4ec9b0] block mb-1"
+                >METRIC 3</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase block"
+                >Development Speed</span
+              >
+            </button>
+            <button
+              class="w-full p-4 border border-[#3e3e42] bg-[#1e1e1e] hover:border-[#4fc1ff] text-left rounded cursor-pointer var-row"
+              data-id="3"
+            >
+              <span
+                class="font-mono text-lg font-medium font-bold text-[#b5cea8] block mb-1"
+                >METRIC 4</span
+              >
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase block"
+                >Defensive cost</span
+              >
+            </button>
+          </div>
+
+          <!-- Dynamic Output Card -->
+          <div
+            class="p-6 border-2 border-[#555558] bg-[#1e1e1e] rounded flex flex-col justify-between"
+            id="compare-card-output"
+          >
+            <div>
+              <span
+                id="out-metric"
+                class="text-lg font-medium font-mono font-bold text-white uppercase tracking-widest block mb-2"
+                >DETECTION DIFFICULTY</span
+              >
+              <p
+                id="out-desc"
+                class="text-lg font-medium text-[#9d9d9d] leading-relaxed font-mono"
+              >
+                Traditional files rely on rigid static code hashes easily
+                identified and blacklisted globally within 24 hours. Vibeware
+                code bypasses signature defenses entirely by compiling
+                structurally unique files per threat campaign.
+              </p>
+            </div>
+
+            <!-- Animated Bar values comparison inside card -->
+            <div class="space-y-4 mt-6">
+              <!-- Trad -->
+              <div>
+                <div
+                  class="flex justify-between text-lg font-medium font-mono mb-1"
+                >
+                  <span>Traditional Strain value:</span>
+                  <span id="trad-val" class="font-bold text-[#ce9178]"
+                    >20% (Low)</span
+                  >
+                </div>
+                <div
+                  class="h-3 bg-[#2d2d30] border border-[#3e3e42] overflow-hidden"
+                >
+                  <div
+                    id="bar-trad"
+                    class="h-full bg-[#ce9178] transition-all duration-700"
+                    style="width: 20%"
+                  ></div>
+                </div>
+              </div>
+              <!-- Vibe -->
+              <div>
+                <div
+                  class="flex justify-between text-lg font-medium font-mono mb-1"
+                >
+                  <span>Vibeware Strain value:</span>
+                  <span id="vibe-val" class="font-bold text-[#4ec9b0]"
+                    >95% (Extreme)</span
+                  >
+                </div>
+                <div
+                  class="h-3 bg-[#2d2d30] border border-[#3e3e42] overflow-hidden"
+                >
+                  <div
+                    id="bar-vibe"
+                    class="h-full bg-[#4ec9b0] transition-all duration-700"
+                    style="width: 95%"
+                  ></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script {type:module}>
+      const compData = [
+        {
+          metric: "Detection Difficulty",
+          color: "#4fc1ff",
+          desc: "Traditional files rely on rigid static code hashes easily identified and blacklisted globally within 24 hours. Vibeware code bypasses signature defenses entirely by compiling structurally unique files per threat campaign.",
+          trad: 20,
+          vibe: 95,
+          tTxt: "20% (Low)",
+          vTxt: "95% (Extreme)",
+        },
+        {
+          metric: "Attribution Difficulty",
+          color: "#ce9178",
+          desc: "Forensic tracing traditionally maps compiler string styles, development hours, and variable names. AI filters strip these local markers completely, eroding forensic attribution confidence to zero.",
+          trad: 35,
+          vibe: 90,
+          tTxt: "35% (Medium)",
+          vTxt: "90% (Extreme)",
+        },
+        {
+          metric: "Development Speed",
+          color: "#4ec9b0",
+          desc: "Traditional software engineering cycles demand hours of manual code edits, compilations, and tests. Vibeware reduces compilation loops to 90-second prompt iterations, yielding supreme speed advantages.",
+          trad: 15,
+          vibe: 98,
+          tTxt: "15% (Extremely Slow)",
+          vTxt: "98% (Instant)",
+        },
+        {
+          metric: "Defensive cost",
+          color: "#b5cea8",
+          desc: "Traditional defense models scale costs predictably inside centralized security groups. Defending perimeters against automated, non-technical Vibeware adversaries requires continuous zero-trust EDR sensors, ballooning relative sovereign infrastructure budgets.",
+          trad: 40,
+          vibe: 95,
+          tTxt: "40% (Medium)",
+          vTxt: "95% (Absolute Sovereign Requirement)",
+        },
+      ];
+
+      const rows = document.querySelectorAll(".var-row");
+      const outCard = document.getElementById("compare-card-output");
+      const outMetric = document.getElementById("out-metric");
+      const outDesc = document.getElementById("out-desc");
+      const barTrad = document.getElementById("bar-trad");
+      const barVibe = document.getElementById("bar-vibe");
+      const tradVal = document.getElementById("trad-val");
+      const vibeVal = document.getElementById("vibe-val");
+
+      function updateComparison(idx) {
+        rows.forEach((r) => {
+          r.style.borderColor = "#3e3e42";
+          r.style.background = "#1e1e1e";
+        });
+
+        const activeRow = rows[idx];
+        const info = compData[idx];
+
+        if (activeRow) {
+          activeRow.style.borderColor = info.color;
+          activeRow.style.background = `${info.color}10`;
+        }
+
+        outCard.style.borderColor = info.color;
+
+        // Output text fields updates
+        outMetric.innerText = info.metric;
+        outMetric.style.color = info.color;
+        outDesc.innerText = info.desc;
+
+        // Animate Bars
+        barTrad.style.width = "0%";
+        barVibe.style.width = "0%";
+        setTimeout(() => {
+          barTrad.style.width = `${info.trad}%`;
+          barVibe.style.width = `${info.vibe}%`;
+        }, 120);
+
+        tradVal.innerText = info.tTxt;
+        vibeVal.innerText = info.vTxt;
+      }
+
+      rows.forEach((r) => {
+        r.addEventListener("click", () => {
+          const idx = parseInt(r.getAttribute("data-id"));
+          updateComparison(idx);
+        });
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        updateComparison(0);
+      });
+
+      updateComparison(0);
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab active"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

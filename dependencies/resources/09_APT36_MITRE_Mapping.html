@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>09. MITRE ATT&amp;CK Mapping</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          09. APT36 MITRE ATT&amp;CK Mapping
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Trace Attack Chain
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#f44747] uppercase"
+              >VISUALISATION 09</span
+            >
+            <h2
+              class="text-5xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              MITRE MAPPING
+            </h2>
+            <p
+              class="text-xl font-medium text-[#9d9d9d] leading-relaxed mb-6 font-mono"
+            >
+              Operational trace mapping of Transparent Tribe (APT36) Tactics,
+              Techniques, and Procedures (TTPs) aligned against the MITRE
+              ATT&amp;CK Matrix framework.
+            </p>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-4xl font-medium font-mono min-h-[160px] flex items-center"
+          >
+            Hover over any TTP stages in the right panel to trace corresponding
+            exploit parameters.
+          </div>
+        </div>
+
+        <!-- Right Panel - Vertical Chain steps -->
+        <div
+          class="lg:w-2/3 flex flex-col gap-3 relative overflow-hidden"
+          style="max-height: 480px; overflow-y: auto"
+        >
+          <!-- T1 -->
+          <div
+            class="p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-4 cursor-pointer mitre-box active"
+            data-id="0"
+          >
+            <span
+              class="font-mono text-lg font-medium font-bold text-[#ce9178] border border-[#ce9178]/30 px-2 py-1 rounded bg-[#ce9178]/5"
+              >T1566</span
+            >
+            <div class="flex-grow">
+              <h4
+                class="text-xl font-medium font-bold text-white font-mono uppercase"
+              >
+                Initial Access
+              </h4>
+              <p class="text-[14px] text-[#9d9d9d] font-mono leading-none">
+                Spear-phishing Attachment (Benign PDF macro)
+              </p>
+            </div>
+          </div>
+          <!-- T2 -->
+          <div
+            class="p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-4 cursor-pointer mitre-box"
+            data-id="1"
+          >
+            <span
+              class="font-mono text-lg font-medium font-bold text-[#4fc1ff] border border-[#4fc1ff]/30 px-2 py-1 rounded bg-[#4fc1ff]/5"
+              >T1204</span
+            >
+            <div class="flex-grow">
+              <h4
+                class="text-xl font-medium font-bold text-white font-mono uppercase"
+              >
+                Execution
+              </h4>
+              <p class="text-[14px] text-[#9d9d9d] font-mono leading-none">
+                User Execution of malicious embedded macros
+              </p>
+            </div>
+          </div>
+          <!-- T3 -->
+          <div
+            class="p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-4 cursor-pointer mitre-box"
+            data-id="2"
+          >
+            <span
+              class="font-mono text-lg font-medium font-bold text-[#4ec9b0] border border-[#4ec9b0]/30 px-2 py-1 rounded bg-[#4ec9b0]/5"
+              >T1547</span
+            >
+            <div class="flex-grow">
+              <h4
+                class="text-xl font-medium font-bold text-white font-mono uppercase"
+              >
+                Persistence
+              </h4>
+              <p class="text-[14px] text-[#9d9d9d] font-mono leading-none">
+                Active Run Keys inside Windows registry parameters
+              </p>
+            </div>
+          </div>
+          <!-- T4 -->
+          <div
+            class="p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-4 cursor-pointer mitre-box"
+            data-id="3"
+          >
+            <span
+              class="font-mono text-lg font-medium font-bold text-[#b5cea8] border border-[#b5cea8]/30 px-2 py-1 rounded bg-[#b5cea8]/5"
+              >T1140</span
+            >
+            <div class="flex-grow">
+              <h4
+                class="text-xl font-medium font-bold text-white font-mono uppercase"
+              >
+                Defense Evasion
+              </h4>
+              <p class="text-[14px] text-[#9d9d9d] font-mono leading-none">
+                LSB Steganographic payload file reconstruction
+              </p>
+            </div>
+          </div>
+          <!-- T5 -->
+          <div
+            class="p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-4 cursor-pointer mitre-box"
+            data-id="4"
+          >
+            <span
+              class="font-mono text-lg font-medium font-bold text-[#f44747] border border-[#f44747]/30 px-2 py-1 rounded bg-[#f44747]/5"
+              >T1105</span
+            >
+            <div class="flex-grow">
+              <h4
+                class="text-xl font-medium font-bold text-white font-mono uppercase"
+              >
+                Command and Control
+              </h4>
+              <p class="text-[14px] text-[#9d9d9d] font-mono leading-none">
+                Cloud service relays masking C2 exfiltration
+              </p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script>
+      const mitreData = [
+        {
+          tactic: "Initial Access",
+          tech: "T1566: Spearphishing Attachment",
+          details:
+            "Sends LLM-synthesized target-specific document brief templates directly onto target MoD and MEA mail directories.",
+          color: "#ce9178",
+        },
+        {
+          tactic: "Execution",
+          tech: "T1204: User Execution",
+          details:
+            "Tricked military personnel click the weaponised PNG attachment, triggering system memory script reconstructions.",
+          color: "#4fc1ff",
+        },
+        {
+          tactic: "Persistence",
+          tech: "T1547: Boot/Logon Autostart",
+          details:
+            "Creates custom payload run registries and local environment shortcuts to preserve active access windows.",
+          color: "#4ec9b0",
+        },
+        {
+          tactic: "Defense Evasion",
+          tech: "T1140: Deobfuscate/Decode Files",
+          details:
+            "Converts micro Least Significant Bit (LSB) pixel arrays inside harmless images into fresh, compiled binaries in real-time.",
+          color: "#b5cea8",
+        },
+        {
+          tactic: "Command and Control",
+          tech: "T1105: Ingress Tool Transfer",
+          details:
+            "Relies on legitimised Slack webhook APIs and Google Workspace folder triggers to exfiltrate database records without warnings.",
+          color: "#f44747",
+        },
+      ];
+
+      const boxes = document.querySelectorAll(".mitre-box");
+      const infoBox = document.getElementById("info-overlay");
+
+      function highlightTTP(idx) {
+        boxes.forEach((box) => {
+          box.style.borderColor = "#3e3e42";
+          box.style.background = "#1e1e1e";
+        });
+
+        const activeBox = boxes[idx];
+        const info = mitreData[idx];
+
+        if (activeBox) {
+          activeBox.style.borderColor = info.color;
+          activeBox.style.background = `${info.color}08`;
+        }
+
+        infoBox.innerHTML = `<strong>Tactic: ${info.tactic}</strong><br><span style="color:${info.color}">${info.tech}</span><br><br>${info.details}`;
+      }
+
+      boxes.forEach((box) => {
+        box.addEventListener("mouseover", () => {
+          const id = parseInt(box.getAttribute("data-id"));
+          highlightTTP(id);
+        });
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        highlightTTP(0);
+      });
+
+      highlightTTP(0);
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab active"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

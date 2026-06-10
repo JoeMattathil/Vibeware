@@ -1,0 +1,504 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>05. AI Steganography &amp; Delivery</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+    <style>
+      @keyframes scan {
+        0% {
+          top: 0%;
+        }
+        50% {
+          top: 100%;
+        }
+        100% {
+          top: 0%;
+        }
+      }
+      .anim-scan-line {
+        position: absolute;
+        width: 100%;
+        height: 2px;
+        background-color: #ce9178;
+        box-shadow: 0 0 8px #ce9178;
+        animation: scan 3s linear infinite;
+        left: 0;
+      }
+    </style>
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          05. AI assisted Steganography Delivery
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🚀 Run Delivery Simulation
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#ce9178] uppercase"
+              >VISUALISATION 05</span
+            >
+            <h2
+              class="text-2xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              AI STEGANOGRAPHY
+            </h2>
+            <p class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-4">
+              APT36 uses Least Significant Bit (LSB) embedding to embed the
+              ElizaRAT executable payload directly inside benign AI-synthesized
+              system graphics.
+            </p>
+            <div
+              class="p-4 bg-[#1e1e1e] border border-[#ce9178]/30 rounded font-mono text-lg font-medium text-[#ce9178] leading-relaxed"
+            >
+              <span class="font-bold text-white block mb-1"
+                >🔍 STEG DETAILS</span
+              >
+              Binary values inject directly into the lowest bits of colour
+              registers, preserving high similarity metrics to evade secure
+              image parsers.
+            </div>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[140px] flex items-center"
+          >
+            Telemetry logs detailing Least Significant Bit pixel injection
+            sequences.
+          </div>
+        </div>
+
+        <!-- Right Panel - Flowing Pipeline Visual -->
+        <div
+          class="lg:w-2/3 flex flex-col justify-center gap-6 relative overflow-hidden"
+          style="min-height: 480px"
+        >
+          <!-- Sequence Flow Grid -->
+          <div class="grid grid-cols-3 gap-4" id="steg-grid">
+            <!-- Part 1 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] rounded-lg text-center cursor-pointer steg-step active transition-all"
+              data-step="0"
+            >
+              <span class="text-2xl block mb-2">🖼️</span>
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >1. AI Image Gen</span
+              >
+            </div>
+            <!-- Part 2 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] rounded-lg text-center cursor-pointer steg-step transition-all"
+              data-step="1"
+            >
+              <span class="text-2xl block mb-2">📦</span>
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >2. LSB Injection</span
+              >
+            </div>
+            <!-- Part 3 -->
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] rounded-lg text-center cursor-pointer steg-step transition-all"
+              data-step="2"
+            >
+              <span class="text-2xl block mb-2">✉️</span>
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >3. Email Deliver</span
+              >
+            </div>
+          </div>
+
+          <!-- Gateway Interception Animation Panel -->
+          <div
+            class="p-5 bg-[#1e1e1e] border-2 border-[#3e3e42] rounded-lg flex flex-col items-center justify-center min-h-[200px] relative"
+          >
+            <div
+              class="absolute inset-0 flex items-center justify-around pointer-events-none opacity-5"
+            >
+              <span class="text-5xl font-mono">01101001</span>
+              <span class="text-5xl font-mono">01101111</span>
+            </div>
+
+            <div id="anim-stage" class="text-center w-full">
+              <div class="text-5xl animate-bounce mb-3">🛡️</div>
+              <h4
+                class="text-lg font-medium font-bold text-white font-mono uppercase"
+              >
+                Security Gateway Analysis
+              </h4>
+              <p
+                class="text-lg font-medium text-[#9d9d9d] font-mono mt-2 max-w-md mx-auto"
+              >
+                PNG matches benign file hashes. Delivery bypasses perimeter
+                proxy filters.
+              </p>
+            </div>
+
+            <!-- Flow Packet -->
+            <div
+              id="glow-packer"
+              class="absolute w-5 h-5 rounded-full bg-[#ce9178] blur-sm opacity-0"
+            ></div>
+          </div>
+
+          <!-- Payload extraction & C2 -->
+          <div class="grid grid-cols-2 gap-4">
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] rounded-lg text-center cursor-pointer steg-step transition-all"
+              data-step="3"
+            >
+              <span class="text-2xl block mb-2">🔓</span>
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >4. Payload Seize</span
+              >
+            </div>
+            <div
+              class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] rounded-lg text-center cursor-pointer steg-step transition-all"
+              data-step="4"
+            >
+              <span class="text-2xl block mb-2">☁️</span>
+              <span
+                class="text-lg font-medium font-bold text-white font-mono uppercase tracking-tight block"
+                >5. Cloud C2 exfil</span
+              >
+            </div>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script>
+      const stegData = [
+        {
+          title: "AI Image Generation",
+          detail:
+            "Stable Diffusion creates a high-entropy genuine photo representing official defense briefings, certificates, or identity cards.",
+          result: "Benign outer cover complete.",
+        },
+        {
+          title: "LSB Binary Injection",
+          detail:
+            "Least Significant Bit algorithms tuck the ElizaRAT binary payload directly into pixel color markers.",
+          result: "Embedded payload size: 1048 bytes.",
+        },
+        {
+          title: "Spear Phishing",
+          detail:
+            "Bespoke email brief drafted by LLM delivers the weaponised photo directly into target department mailboxes.",
+          result: "Delivered attachment: 'CDS_2026.png'.",
+        },
+        {
+          title: "Payload Extraction",
+          detail:
+            "Malicious macro parse codes unpack embedded pixel bytes inside memory boundaries, bypassing disk filters.",
+          result: "ElizaRAT running in background.",
+        },
+        {
+          title: "C2 Exfiltration",
+          detail:
+            "System records and documents exfiltrate covertly inside secure Slack webhooks or Google Drive API calls.",
+          result: "DDR and file transfers complete.",
+        },
+      ];
+
+      const steps = document.querySelectorAll(".steg-step");
+      const infoBox = document.getElementById("info-overlay");
+      const animStage = document.getElementById("anim-stage");
+      const glowPacker = document.getElementById("glow-packer");
+      let activeIdx = 0;
+      let pipelineInterval = null;
+
+      function drawStep(idx) {
+        activeIdx = idx;
+        const info = stegData[idx];
+
+        steps.forEach((st) => {
+          st.style.borderColor = "#3e3e42";
+          st.style.backgroundColor = "#1e1e1e";
+        });
+
+        const activeBox = steps[idx];
+        if (activeBox) {
+          activeBox.style.borderColor = "#ce9178";
+          activeBox.style.backgroundColor = "#2d2d30";
+        }
+
+        infoBox.innerHTML = `<strong>Stage ${idx + 1}: ${info.title}</strong><br>${info.detail}<br><br><span class="text-[#4ec9b0] font-mono">STATUS: ${info.result}</span>`;
+
+        // Update center graphic matching sequence
+        if (idx === 0) {
+          animStage.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center gap-6 justify-center text-left">
+              <div class="relative w-36 h-36 border border-[#ce9178] rounded overflow-hidden shadow-lg shrink-0">
+                <img src="../assets/stego_carrier_1780846808005.png" class="w-full h-full object-cover" referrerPolicy="no-referrer" alt="Military Officer">
+                <div class="anim-scan-line"></div>
+              </div>
+              <div class="font-mono">
+                <h4 class="text-lg font-bold text-white uppercase flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#ce9178] animate-ping"></span> Cover Image Synthesis
+                </h4>
+                <p class="text-sm text-[#9d9d9d] mt-1">High-fidelity photo generated to establish trust and matching authority profiles.</p>
+                <div class="mt-3 text-xs text-[#ce9178] space-y-1 bg-[#1a1a1c] p-2 border border-[#3e3e42] rounded">
+                  <div>DIMENSIONS: 1024 x 1024 px</div>
+                  <div>TYPE: ISO/IEC 15948 PNG Graphic</div>
+                  <div>CARRIER: Indian Army General Cover</div>
+                </div>
+              </div>
+            </div>`;
+        } else if (idx === 1) {
+          animStage.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center gap-6 justify-center text-left">
+              <div class="relative w-36 h-36 border border-[#3e3e42] rounded overflow-hidden shadow-lg shrink-0">
+                <img src="../assets/stego_carrier_1780846808005.png" class="w-full h-full object-cover opacity-60" referrerPolicy="no-referrer" alt="Military Officer">
+                <div class="absolute top-6 left-[70px] w-8 h-8 border border-red-500 animate-pulse bg-red-500/10"></div>
+                <div class="absolute bottom-1 right-1 text-[8px] bg-red-600 px-1 text-white font-mono rounded">LSB BIT TARGET</div>
+              </div>
+              <div class="font-mono w-full md:w-auto font-medium">
+                <h4 class="text-lg font-bold text-[#ce9178] uppercase flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-[#ce9178] animate-ping"></span> Least Significant Bits
+                </h4>
+                <div class="mt-2 text-xs space-y-1 bg-[#1a1a1c] p-2.5 border border-[#3e3e42] rounded">
+                  <div class="text-[#9d9d9d] mb-1.5 pb-1 border-b border-[#3e3e42]">Injecting bits into pixel color channels:</div>
+                  <div class="flex justify-between text-[11px] gap-4">
+                    <span>Pixel [72, 88] Red:</span>
+                    <span class="text-green-400">124 (0111110<strong class="text-white bg-green-600 px-0.5 rounded">0</strong>)</span>
+                  </div>
+                  <div class="flex justify-between text-[11px] gap-4">
+                    <span>Pixel [72, 89] Green:</span>
+                    <span class="text-green-400">187 (1011101<strong class="text-white bg-green-600 px-0.5 rounded">1</strong>)</span>
+                  </div>
+                  <div class="flex justify-between text-[11px] gap-4">
+                    <span>Pixel [72, 90] Blue:</span>
+                    <span class="text-green-400">95 (0101111<strong class="text-white bg-green-600 px-0.5 rounded">1</strong>)</span>
+                  </div>
+                </div>
+              </div>
+            </div>`;
+        } else if (idx === 2) {
+          animStage.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center gap-6 justify-center text-left">
+              <div class="relative w-36 h-36 border border-green-500 rounded overflow-hidden shadow-lg shrink-0 flex flex-col justify-center items-center bg-[#1a1a1c]">
+                <div class="text-3xl mb-1">✉️</div>
+                <div class="text-[9px] font-mono text-center px-1 text-gray-400 truncate w-full">CDS_2026.png</div>
+                <div class="text-[8px] font-mono bg-green-900/50 text-green-400 border border-green-600 px-1 py-0.5 rounded mt-2 animate-pulse">HASH OK</div>
+              </div>
+              <div class="font-mono">
+                <h4 class="text-lg font-bold text-[#a3e635] uppercase flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-green-500"></span> Bypass SMTP Filter
+                </h4>
+                <p class="text-sm text-[#9d9d9d] mt-1">SMTP proxy checks binary structure. Image matches standard PNG signature standards, allowing email delivery.</p>
+                <div class="mt-2 text-xs text-green-400 bg-[#162a16]/50 border border-green-500/30 p-2 rounded">
+                  RESULT: ALLOWED / DELIVERED TO TARGET
+                </div>
+              </div>
+            </div>`;
+        } else if (idx === 3) {
+          animStage.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center gap-6 justify-center text-left">
+              <div class="relative w-36 h-36 border border-yellow-500 rounded overflow-hidden shadow-lg shrink-0 flex flex-col justify-center items-center bg-[#1a1a1c]">
+                <div class="text-2xl font-bold text-yellow-500 animate-pulse font-mono">&lt;R/W&gt;</div>
+                <div class="text-[10px] font-mono text-gray-500 mt-2">RAM STREAM</div>
+              </div>
+              <div class="font-mono w-full md:w-auto">
+                <h4 class="text-lg font-bold text-yellow-500 uppercase flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-yellow-500 animate-ping"></span> Macro bit extraction
+                </h4>
+                <p class="text-sm text-[#9d9d9d] mt-1">Analyzing color values, reconstructing ElizaRAT binary block-by-block directly in current stack memory.</p>
+                <div class="w-full bg-[#111] h-2 rounded-full overflow-hidden mt-3 border border-[#3e3e42]">
+                  <div class="h-full bg-yellow-500 animate-[pulse_1s_infinite]" style="width: 78%"></div>
+                </div>
+                <div class="text-[10px] text-yellow-500 mt-1 flex justify-between">
+                  <span>UNPACKING ADDR: 0x7FFA8430</span>
+                  <span>78%</span>
+                </div>
+              </div>
+            </div>`;
+        } else {
+          animStage.innerHTML = `
+            <div class="flex flex-col md:flex-row items-center gap-6 justify-center text-left">
+              <div class="relative w-36 h-36 border border-[#4fc1ff] rounded overflow-hidden shadow-lg shrink-0 flex flex-col justify-center items-center bg-[#1a1a1c]">
+                <div class="text-3xl animate-bounce">☁️</div>
+                <div class="text-[9px] font-mono text-sky-400 mt-2 text-center w-full truncate">SSL/TLS Webhook</div>
+              </div>
+              <div class="font-mono">
+                <h4 class="text-lg font-bold text-[#4fc1ff] uppercase">Exfiltration Channel</h4>
+                <p class="text-sm text-[#9d9d9d] mt-1">Covert communication channel established inside real Cloud API protocols to blend with legitimate daily enterprise operations.</p>
+                <div class="mt-2 text-xs bg-sky-950/40 border border-sky-500/30 text-sky-400 p-2 rounded">
+                  C2 ACTIVE: POST https://slack.com/api/chat.postMessage
+                </div>
+              </div>
+            </div>`;
+        }
+      }
+
+      steps.forEach((st) => {
+        st.addEventListener("click", () => {
+          const s = parseInt(st.getAttribute("data-step"));
+          if (pipelineInterval) {
+            clearInterval(pipelineInterval);
+            pipelineInterval = null;
+          }
+          drawStep(s);
+        });
+      });
+
+      function runPipeline() {
+        if (pipelineInterval) {
+          clearInterval(pipelineInterval);
+        }
+        let i = 0;
+        pipelineInterval = setInterval(() => {
+          drawStep(i);
+          i = (i + 1) % stegData.length;
+        }, 3200);
+      }
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        drawStep(0);
+      });
+
+      drawStep(0);
+      runPipeline();
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab active"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>11. AI Threat Taxonomy Tree</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          11. AI Threat Taxonomy Matrix
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Collapse tree
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#4fc1ff] uppercase"
+              >VISUALISATION 11</span
+            >
+            <h2
+              class="text-5xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              THREAT TAXONOMY
+            </h2>
+            <p
+              class="text-xl font-medium text-[#9d9d9d] leading-relaxed mb-6 font-mono"
+            >
+              Generics and structural layers classifying offensive AI
+              algorithms. Expand taxonomy branches dynamically in the
+              interactive right tree.
+            </p>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[140px] flex items-center"
+          >
+            Click on the tree categories inside the right panel to unfold
+            sub-taxonomy metrics.
+          </div>
+        </div>
+
+        <!-- Right Panel - Tree Nodes Structure -->
+        <div
+          class="lg:w-2/3 flex flex-col gap-4 relative overflow-hidden"
+          style="min-height: 480px; overflow-y: auto"
+        >
+          <!-- Level 1 Root -->
+          <div
+            class="p-3 border-3 border-[#f44747] bg-[#1e1e1e] rounded text-center font-mono text-2xl font-medium font-bold text-white relative uppercase"
+          >
+            ROOT: AI DRIVEN CYBER THREATS
+          </div>
+
+          <!-- Connecting Lines -->
+          <div
+            class="flex justify-around text-[#555558] font-bold leading-none select-none"
+          >
+            <span>↓</span><span>↓</span><span>↓</span><span>↓</span>
+          </div>
+
+          <!-- Level 2 Branches -->
+          <div class="grid grid-cols-4 gap-2">
+            <!-- Branch 1 -->
+            <button
+              class="p-3 border border-[#3e3e42] bg-[#1e1e1e] text-[#ce9178] font-mono text-[20px] font-bold rounded cursor-pointer btn-branch"
+              data-branch="0"
+            >
+              Malware Gen
+            </button>
+            <!-- Branch 2 -->
+            <button
+              class="p-3 border border-[#3e3e42] bg-[#1e1e1e] text-[#4fc1ff] font-mono text-[20px] font-bold rounded cursor-pointer btn-branch"
+              data-branch="1"
+            >
+              Social Eng
+            </button>
+            <!-- Branch 3 -->
+            <button
+              class="p-3 border border-[#3e3e42] bg-[#1e1e1e] text-[#4ec9b0] font-mono text-[20px] font-bold rounded cursor-pointer btn-branch"
+              data-branch="2"
+            >
+              Exploitation
+            </button>
+            <!-- Branch 4 -->
+            <button
+              class="p-3 border border-[#3e3e42] bg-[#1e1e1e] text-[#b5cea8] font-mono text-[20px] font-bold rounded cursor-pointer btn-branch"
+              data-branch="3"
+            >
+              Evasion
+            </button>
+          </div>
+
+          <!-- Connecting Indicators -->
+          <div
+            class="text-center text-[#555558] font-bold leading-none select-none my-1"
+          >
+            <span>↓</span>
+          </div>
+
+          <!-- Level 3 Dynamic Leaves Card -->
+          <div
+            class="p-5 border border-[#3e3e42] bg-[#2d2d30] rounded flex-grow"
+            id="leaves-wrapper"
+          >
+            <span
+              class="text-lg font-medium font-mono font-bold text-[#8B949E] block mb-3 uppercase tracking-wider"
+              >SUB-BRANCH COMPLIANCE NODES</span
+            >
+            <ul
+              class="grid grid-cols-2 gap-2 text-lg font-medium font-mono text-white"
+              id="leaves-list"
+            >
+              <!-- Dynamically populated leaves list -->
+            </ul>
+          </div>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script {type:module}>
+      const taxonomy = [
+        {
+          title: "Offensive Malware Generation",
+          color: "#ce9178",
+          desc: "Covers dynamic compilation of binary code, automated logic repair, and inline payload conversion loops.",
+          leaves: [
+            "WormGPT API integration",
+            "Host-local open models",
+            "Modular refactoring scripts",
+            "Jailbreak payloads",
+          ],
+        },
+        {
+          title: "Social Engineering Automation",
+          color: "#4fc1ff",
+          desc: "Synthesises hyper-personalised spear-phishing brief attachments. Uses audio deepfakes to bypass perimeter verification limits.",
+          leaves: [
+            "Voice clone pipelines",
+            "Lure document synthesis",
+            "Target email scraping",
+            "Video deepfake frames",
+          ],
+        },
+        {
+          title: "Exploitation automation",
+          color: "#4ec9b0",
+          desc: "Scans corporate software infrastructures continuously. Calculates zero-day bypass procedures by feeding flagged logs directly to LLMs.",
+          leaves: [
+            "LOLBin discovery agents",
+            "API offset fuzzing",
+            "Payload delivery scripts",
+            "Real-time kernel loops",
+          ],
+        },
+        {
+          title: "Defense Evasion Optimization",
+          color: "#b5cea8",
+          desc: "Converts binary data into steganographic LSB color vectors inside normal-looking image briefs, dodging firewall parsers.",
+          leaves: [
+            "LSB graphic encrypters",
+            "Random variable renaminers",
+            "Anti-sandbox diagnostics",
+            "Polymorphic packaging rules",
+          ],
+        },
+      ];
+
+      const branches = document.querySelectorAll(".btn-branch");
+      const infoBox = document.getElementById("info-overlay");
+      const leavesList = document.getElementById("leaves-list");
+      const leavesWrapper = document.getElementById("leaves-wrapper");
+
+      function expandBranch(idx) {
+        branches.forEach((b) => {
+          b.style.borderColor = "#3e3e42";
+          b.style.background = "#1e1e1e";
+        });
+
+        const activeId = branches[idx];
+        const info = taxonomy[idx];
+
+        if (activeId) {
+          activeId.style.borderColor = info.color;
+          activeId.style.background = `${info.color}12`;
+        }
+
+        leavesWrapper.style.borderColor = info.color;
+
+        // Populate lists
+        leavesList.innerHTML = "";
+        info.leaves.forEach((l) => {
+          const li = document.createElement("li");
+          li.className =
+            "p-3 border border-[#3e3e42] bg-[#1e1e1e] rounded flex items-center gap-2 font-bold";
+          li.innerHTML = `<span style="color:${info.color}">▪</span> ${l}`;
+          leavesList.appendChild(li);
+        });
+
+        infoBox.innerHTML = `<strong>Category: ${info.title}</strong><br><br>${info.desc}`;
+      }
+
+      branches.forEach((b) => {
+        b.addEventListener("click", () => {
+          const id = parseInt(b.getAttribute("data-branch"));
+          expandBranch(id);
+        });
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        expandBranch(0);
+      });
+
+      expandBranch(0);
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a
+        href="11_AI_Threat_Taxonomy.html"
+        class="bottom-nav-tab active"
+        data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        <a href="13_Threat_Intelligence_Cycle.html"
+          class="bottom-nav-tab"
+          data-phase="3"
+          >🔄 13 INTEL CYCLE</a
+        >
+        <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+          >⚖️ 14 PARADIGM</a
+        >
+        <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+          >🛡️ 15 ZERO TRUST</a
+        >
+        <a
+          href="15_Vibeware_Defensive_Comparison.html"
+          class="bottom-nav-tab"
+          data-phase="5"
+          >⚡ 16 DEF COMP</a
+        >
+        <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+          >📱 17 CAMPAIGN</a
+        >
+        <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+          >🛡️ 18 DEFENSE</a
+        >
+        <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+          >📚 19 REFERENCES</a
+        >
+    </nav>
+  </body>
+</html>

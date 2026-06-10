@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>03. Vibeware Development Pipeline</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]">
+    
+    <!-- Header -->
+    <header class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50">
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded">
+          ← PORTAL DIRECTORY
+        </a>
+        <h1 class="text-xl font-bold font-mono tracking-tight text-white uppercase">
+          03. Vibeware Development Pipeline
+        </h1>
+        <button id="btn-replay" class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase">
+          ⚡ Trigger Pipeline Loop
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6">
+        
+        <!-- Left Panel -->
+        <div class="lg:w-1/3 flex flex-col justify-between border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6">
+          <div>
+            <span class="text-lg font-medium font-mono font-bold tracking-widest text-[#4ec9b0] uppercase">VISUALISATION 03</span>
+            <h2 class="text-2xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight">DEVELOPMENT PIPELINE</h2>
+            <p class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-4">
+              Watch functional code packets transit through the automated developer loop. Notice the AI contribution index steadily rise as logic transfers from intent definition to automated obfuscation.
+            </p>
+            <!-- AI Contribution meter -->
+            <div class="p-4 bg-[#1e1e1e] border border-[#3e3e42] rounded">
+              <span class="text-lg font-medium font-mono text-white tracking-wide block mb-1">AI CONTRIBUTION INDEX</span>
+              <div class="flex items-center gap-2">
+                <div class="flex-grow bg-[#2d2d30] h-3 border border-[#3e3e42] overflow-hidden">
+                  <div id="ai-index-bar" class="h-full bg-[#4ec9b0] transition-all duration-300" style="width: 10%;"></div>
+                </div>
+                <span id="ai-index-text" class="text-[#4ec9b0] font-mono font-bold text-lg font-medium">10%</span>
+              </div>
+            </div>
+          </div>
+          <div id="info-overlay" class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-lg font-medium font-mono min-h-[140px] flex items-center">
+            Click on any pipeline stages or flowing packets below to inspect automated execution telemetry.
+          </div>
+        </div>
+
+        <!-- Right Panel - Flowing Pipeline -->
+        <div class="lg:w-2/3 flex flex-col justify-center gap-6 relative overflow-hidden" style="min-height: 480px;">
+          <!-- Horizontal Stages Flow -->
+          <div class="grid grid-cols-4 gap-4" id="pipeline-upper-grid">
+            <!-- Stage 1 -->
+            <div class="p-4 border-2 border-[#ce9178] bg-[#1e1e1e] text-center cursor-pointer stage-box active rounded-lg" data-stage="0">
+              <span class="font-mono text-lg font-medium text-[#ce9178] font-bold block mb-1">STAGE 1</span>
+              <span class="text-[13px] font-bold text-white font-mono uppercase tracking-tight block">Adversary Intent</span>
+            </div>
+            <!-- Stage 2 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="1">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 2</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">Prompt Eng</span>
+            </div>
+            <!-- Stage 3 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="2">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 3</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">LLM Gen Code</span>
+            </div>
+            <!-- Stage 4 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="3">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 4</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">Refinement</span>
+            </div>
+          </div>
+ 
+          <!-- Flow Arrow Graphic -->
+          <div class="relative h-14 bg-[#2d2d30] border-2 border-[#3e3e42] rounded-lg overflow-hidden flex items-center">
+            <div id="flying-packet" class="absolute w-10 h-10 rounded-full bg-[#007acc] border-2 border-white flex items-center justify-center font-bold text-lg font-medium shadow-md shadow-white/10" style="left: -10%;">⚡</div>
+            <div class="absolute inset-0 flex items-center justify-around pointer-events-none opacity-30">
+              <span class="text-xl font-bold">❯</span><span class="text-xl font-bold">❯</span><span class="text-xl font-bold">❯</span><span class="text-xl font-bold">❯</span><span class="text-xl font-bold">❯</span>
+            </div>
+          </div>
+ 
+          <div class="grid grid-cols-4 gap-4" id="pipeline-lower-grid">
+            <!-- Stage 5 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="4">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 5</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">Obfuscation</span>
+            </div>
+            <!-- Stage 6 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="5">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 6</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">AV Sandbox</span>
+            </div>
+            <!-- Stage 7 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="6">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 7</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">Lure Creation</span>
+            </div>
+            <!-- Stage 8 -->
+            <div class="p-4 border-2 border-[#3e3e42] bg-[#1e1e1e] text-center cursor-pointer stage-box rounded-lg" data-stage="7">
+              <span class="font-mono text-lg font-medium text-[#9d9d9d] font-bold block mb-1">STAGE 8</span>
+              <span class="text-[13px] font-bold text-[#9d9d9d] font-mono uppercase tracking-tight block">Social Delivery</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+        
+
+    <script>
+      const pipelineSteps = [
+        { title: "Adversary Intent", ai: 10, detail: "Operator defines high-level strategic objectives (e.g. 'Target Indian Aero labs to exfiltrate .zip archives'). Pure human intent.", color: "#ce9178" },
+        { title: "Prompt Engineering", ai: 35, detail: "Intent mapped into structural bypass jailbreaks, context partitioning and roleplaying prompts.", color: "#4fc1ff" },
+        { title: "LLM Code Generation", ai: 85, detail: "Model interprets constraints, producing clean compilable C++/C# keyhooks and TCP socket payloads.", color: "#4ec9b0" },
+        { title: "Human Refinement", ai: 70, detail: "Operator binds separate generated components together, confirming target network handles.", color: "#b5cea8" },
+        { title: "Obfuscation", ai: 90, detail: "LLM prompted to restructure arrays with random base64 variables and low entropy assemblies to distort scanners.", color: "#ce9178" },
+        { title: "AV Sandbox", ai: 75, detail: "Payload is isolated inside offline testing sandboxes. Flagged offsets are returned to LLM for automated repair.", color: "#f44747" },
+        { title: "Lure Creation", ai: 95, detail: "Generative AI fabrics flawless official military briefs, DRDO directories and academic invitations.", color: "#b5cea8" },
+        { title: "Social Delivery", ai: 30, detail: "Sophisticated spear-phishing lures and media embedding campaigns deployed toward strategic agencies.", color: "#4fc1ff" }
+      ];
+
+      const stageBoxes = document.querySelectorAll(".stage-box");
+      const infoBox = document.getElementById("info-overlay");
+      const aiBar = document.getElementById("ai-index-bar");
+      const aiText = document.getElementById("ai-index-text");
+      const fPacket = document.getElementById("flying-packet");
+
+      let currentStageIdx = 0;
+      let animProgress = 0;
+      let timerId;
+
+      function activateStage(idx) {
+        currentStageIdx = idx;
+        const step = pipelineSteps[idx];
+
+        // Clean styles
+        stageBoxes.forEach((box) => {
+          box.style.borderColor = "#3e3e42";
+          box.querySelector("span:first-child").style.color = "#9d9d9d";
+          box.querySelector("span:last-child").style.color = "#9d9d9d";
+        });
+
+        // Activate Box
+        const activeBox = stageBoxes[idx];
+        if (activeBox) {
+          activeBox.style.borderColor = step.color;
+          activeBox.querySelector("span:first-child").style.color = step.color;
+          activeBox.querySelector("span:last-child").style.color = "#ffffff";
+        }
+
+        // Metrics output updates
+        aiBar.style.width = `${step.ai}%`;
+        aiBar.style.background = step.color;
+        aiText.innerText = `${step.ai}%`;
+        aiText.style.color = step.color;
+        infoBox.innerHTML = `<strong>Stage ${idx + 1}: ${step.title}</strong><br>${step.detail}`;
+
+        // Animate Flying Packet
+        const positions = [5, 18, 30, 42, 55, 68, 80, 92];
+        fPacket.style.transition = "left 0.4s ease-out, background-color 0.4s";
+        fPacket.style.left = `${positions[idx]}%`;
+        fPacket.style.backgroundColor = step.color;
+      }
+
+      // Add listeners to boxes
+      stageBoxes.forEach((box) => {
+        box.addEventListener("click", () => {
+          const idx = parseInt(box.getAttribute("data-stage"));
+          activateStage(idx);
+          // Pause auto pipeline
+          clearInterval(timerId);
+        });
+      });
+
+      function runPipelineAuto() {
+        let idx = 0;
+        activateStage(idx);
+        timerId = setInterval(() => {
+          idx++;
+          if (idx >= pipelineSteps.length) {
+            idx = 0;
+          }
+          activateStage(idx);
+        }, 3000);
+      }
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        clearInterval(timerId);
+        runPipelineAuto();
+      });
+
+      runPipelineAuto();
+    </script>
+      <script src="../assets/ai-analyst.js"></script>
+      
+    <nav class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40" role="navigation" aria-label="Slide navigation">
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1">🧠 01 MINDMAP</a>
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1">🧬 02 ECOSYSTEM</a>
+      <a href="pipeline.html" class="bottom-nav-tab active" data-phase="1">⚙️ 03 PIPELINE</a>
+      <a href="04_Vibeware_vs_Traditional_Malware.html" class="bottom-nav-tab" data-phase="1">⚖️ 04 VS TRAD</a>
+      <a href="05_AI_Steganography_Delivery.html" class="bottom-nav-tab" data-phase="1">🖼️ 05 STEG DELIVERY</a>
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2">📅 06 TIMELINE</a>
+      <a href="07_APT36_Malware_Arsenal.html" class="bottom-nav-tab" data-phase="2">📱 07 ARSENAL</a>
+      <a href="08_Cloud_API_C2_Architecture.html" class="bottom-nav-tab" data-phase="2">☁️ 08 C2 ARCH</a>
+      <a href="09_APT36_MITRE_Mapping.html" class="bottom-nav-tab" data-phase="2">🎯 09 MITRE</a>
+      <a href="10_AI_Augmented_Kill_Chain.html" class="bottom-nav-tab" data-phase="3">🛡️ 10 KILL CHAIN</a>
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3">📊 11 TAXONOMY</a>
+      <a href="12_Attribution_Erosion.html" class="bottom-nav-tab" data-phase="3">🧩 12 EROSION</a>
+      <a href="13_Threat_Intelligence_Cycle.html" class="bottom-nav-tab" data-phase="3">🔄 13 INTEL CYCLE</a>
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4">🎛️ 14 ASSEMBLER</a>
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4">🎯 15 SANDBOX</a>
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4">⚖️ 16 PARADIGM</a>
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4">⚡ 17 VELOCITY</a>
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5">🛡️ 18 ZERO TRUST</a>
+      <a href="15_Vibeware_Defensive_Comparison.html" class="bottom-nav-tab" data-phase="5">⚡ 19 DEF COMP</a>
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5">📱 20 CAMPAIGN</a>
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5">🛡️ 21 DEFENSE</a>
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5">📚 22 REFERENCES</a>
+    </nav>
+</body>
+</html>

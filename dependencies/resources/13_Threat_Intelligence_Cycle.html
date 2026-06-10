@@ -1,0 +1,388 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>13. Threat Intelligence Cycle</title>
+    <script src="../assets/tailwind.min.js"></script>
+    <link rel="stylesheet" href="../assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#1e1e1e] text-[#d4d4d4] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Header -->
+    <header
+      class="flex flex-col border-b border-[#3e3e42] bg-[#252526] sticky top-0 z-50"
+    >
+      <div class="py-4 w-full px-8 flex items-center justify-between gap-4">
+        <a
+          href="../../index.html"
+          class="font-mono text-lg font-medium font-bold px-3 py-1.5 border border-[#3e3e42] bg-[#2d2d30] text-[#9d9d9d] hover:border-[#4fc1ff] hover:text-[#4fc1ff] transition-all rounded"
+        >
+          ← PORTAL DIRECTORY
+        </a>
+        <h1
+          class="text-xl font-bold font-mono tracking-tight text-white uppercase"
+        >
+          13. Threat Intelligence Cycle
+        </h1>
+        <button
+          id="btn-replay"
+          class="font-mono text-lg font-medium font-bold px-4 py-1.5 bg-[#007acc] hover:bg-[#007acc]/80 text-white rounded transition-colors uppercase"
+        >
+          🔄 Spin intelligence wheel
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Container -->
+    <main class="flex-grow flex items-center justify-center p-6 md:p-12">
+      <div
+        class="w-full max-w-5xl bg-[#252526] border-2 border-[#3e3e42] p-8 rounded shadow-lg relative flex flex-col lg:flex-row gap-6"
+      >
+        <!-- Left Panel -->
+        <div
+          class="lg:w-1/3 flex flex-col justify-start border-b lg:border-b-0 lg:border-r border-[#3e3e42] pb-6 lg:pb-0 lg:pr-6"
+        >
+          <div>
+            <span
+              class="text-lg font-medium font-mono font-bold tracking-widest text-[#4ec9b0] uppercase"
+              >VISUALISATION 13</span
+            >
+            <h2
+              class="text-5xl font-black text-white mt-1 mb-4 font-mono uppercase tracking-tight"
+            >
+              INTEL CYCLE
+            </h2>
+            <p
+              class="text-lg font-medium text-[#9d9d9d] leading-relaxed mb-6 font-mono"
+            >
+              The feedback loop driving defensive posture refinement. Watch
+              telemetry traffic packet streams travel sequentially around the
+              threat circle.
+            </p>
+          </div>
+          <div
+            id="info-overlay"
+            class="p-4 bg-[#2d2d30] border-l-4 border-[#007acc] text-xl md:text-3xl font-medium font-mono min-h-[140px] flex items-center font-bold"
+          >
+            Select any quadrant or segment inside the dynamic cycle to load
+            analytical summaries.
+          </div>
+        </div>
+
+        <!-- Right Panel - Circular SVG Wheel -->
+        <div
+          class="lg:w-2/3 flex items-center justify-center relative overflow-hidden"
+          style="min-height: 480px"
+        >
+          <!-- SVG wheel structure -->
+          <svg
+            id="intel-svg"
+            class="w-full h-full min-h-[480px]"
+            viewBox="0 0 460 460"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <!-- Background Circular Rings -->
+            <circle
+              cx="250"
+              cy="180"
+              r="160"
+              fill="none"
+              stroke="#2d2d30"
+              stroke-width="4"
+            ></circle>
+            <circle
+              cx="250"
+              cy="180"
+              r="110"
+              fill="none"
+              stroke="#2d2d30"
+              stroke-width="1.5"
+              stroke-dasharray="6 4"
+            ></circle>
+
+            <!-- Flows Particles group -->
+            <g id="flow-particles"></g>
+
+            <!-- Segments group -->
+            <g id="segments-group"></g>
+
+            <!-- Center core -->
+            <g
+              transform="translate(250, 180)"
+              class="cursor-pointer"
+              id="center-core"
+            >
+              <circle
+                r="36"
+                fill="#f44747"
+                stroke="#ffffff"
+                stroke-width="2"
+                class="animate-pulse"
+              ></circle>
+              <text
+                text-anchor="middle"
+                dy="4"
+                font-family="monospace"
+                font-size="10"
+                font-weight="900"
+                fill="#ffffff"
+              >
+                TACTICAL
+              </text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </main>
+
+    <!-- Bottom Nav Bar -->
+
+    <script {type:module}>
+      const cycleData = [
+        {
+          label: "1. Planning",
+          angle: 0,
+          color: "#ce9178",
+          details:
+            "Defining security collection bounds based on national assets and adversary focus (DRDO, MoD, MEA).",
+        },
+        {
+          label: "2. Collection",
+          angle: (1 * Math.PI) / 3,
+          color: "#4fc1ff",
+          details:
+            "Scraping network telemetry, decoy PDFs, and active honeypot exfiltration files inside state perimeters.",
+        },
+        {
+          label: "3. Processing",
+          angle: (2 * Math.PI) / 3,
+          color: "#4ec9b0",
+          details:
+            "Decrypting image steganographic pixel layers and extracting raw executable payload strings.",
+        },
+        {
+          label: "4. Analysis",
+          angle: Math.PI,
+          color: "#b5cea8",
+          details:
+            "Mapping attack indicators to APT36 MITRE ATT&CK profiles, validating evasive variable mutations.",
+        },
+        {
+          label: "5. Dissemination",
+          angle: (4 * Math.PI) / 3,
+          color: "#f44747",
+          details:
+            "Relaying real-time firewall rules and proxy block-lists to regional sovereign network administrators.",
+        },
+        {
+          label: "6. Feedback",
+          angle: (5 * Math.PI) / 3,
+          color: "#007acc",
+          details:
+            "Tuning honeypots and Sandbox scanners based on active campaign results to protect strategic ministries.",
+        },
+      ];
+
+      const segsGroup = document.getElementById("segments-group");
+      const partsGroup = document.getElementById("flow-particles");
+      const infoBox = document.getElementById("info-overlay");
+
+      let angleOffset = 0;
+      let animFrameId;
+
+      function updateWheel() {
+        segsGroup.innerHTML = "";
+        partsGroup.innerHTML = "";
+
+        // Render segment nodes
+        cycleData.forEach((seg, idx) => {
+          const rad = seg.angle + angleOffset;
+          const x = 250 + 160 * Math.cos(rad);
+          const y = 190 + 160 * Math.sin(rad);
+
+          // Flow link path to next quadrant
+          const nextRad =
+            cycleData[(idx + 1) % cycleData.length].angle + angleOffset;
+          const px =
+            250 +
+            160 * Math.cos((rad + nextRad) / 2) +
+            12 * Math.cos((rad + nextRad) / 2);
+          const py =
+            200 +
+            160 * Math.sin((rad + nextRad) / 2) +
+            12 * Math.sin((rad + nextRad) / 2);
+
+          const dot = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          dot.setAttribute("cx", px);
+          dot.setAttribute("cy", py);
+          dot.setAttribute("r", "4");
+          dot.setAttribute("fill", seg.color);
+          partsGroup.appendChild(dot);
+
+          // Node Group
+          const g = document.createElementNS("http://www.w3.org/2000/svg", "g");
+          g.setAttribute("transform", `translate(${x}, ${y})`);
+          g.setAttribute("class", "cursor-pointer");
+
+          const circle = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "circle",
+          );
+          circle.setAttribute("r", "26");
+          circle.setAttribute("fill", "#252526");
+          circle.setAttribute("stroke", seg.color);
+          circle.setAttribute("stroke-width", "2");
+          g.appendChild(circle);
+
+          const text = document.createElementNS(
+            "http://www.w3.org/2000/svg",
+            "text",
+          );
+          text.setAttribute("text-anchor", "middle");
+          text.setAttribute("y", "38");
+          text.setAttribute("font-size", "10");
+          text.setAttribute("fill", "#d4d4d4");
+          text.setAttribute("font-family", "monospace");
+          text.setAttribute("font-weight", "bold");
+          text.textContent = seg.label;
+          g.appendChild(text);
+
+          const showInfo = () => {
+            infoBox.innerHTML = `<strong>Active Phase: ${seg.label.substring(3).toUpperCase()}</strong><br><br>${seg.details}`;
+          };
+
+          // Ensure click works reliably on SVG elements
+          circle.setAttribute("style", "cursor: pointer;");
+          circle.addEventListener("click", showInfo);
+          text.setAttribute("style", "cursor: pointer;");
+          text.addEventListener("click", showInfo);
+          g.addEventListener("click", showInfo);
+
+          segsGroup.appendChild(g);
+        });
+
+        angleOffset += 0.002;
+        animFrameId = requestAnimationFrame(updateWheel);
+      }
+
+      document.getElementById("center-core").addEventListener("click", () => {
+        infoBox.innerHTML = `<strong>Threat Intelligence Core</strong>:<br>Central command post mapping tactical APT36 exfiltration patterns.`;
+      });
+
+      document.getElementById("btn-replay").addEventListener("click", () => {
+        cancelAnimationFrame(animFrameId);
+        angleOffset = 0;
+        updateWheel();
+      });
+
+      updateWheel();
+    </script>
+    <script src="../assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="../../index.html" class="bottom-nav-tab">🏠 INDEX</a>
+      <a href="genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a href="06_APT36_Timeline.html" class="bottom-nav-tab" data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a href="11_AI_Threat_Taxonomy.html" class="bottom-nav-tab" data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab active"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="assembler.html" class="bottom-nav-tab" data-phase="4"
+        >🎛️ 14 ASSEMBLER</a
+      >
+      <a href="sandbox.html" class="bottom-nav-tab" data-phase="4"
+        >🎯 15 SANDBOX</a
+      >
+      <a href="paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 16 PARADIGM</a
+      >
+      <a href="velocity.html" class="bottom-nav-tab" data-phase="4"
+        >⚡ 17 VELOCITY</a
+      >
+      <a href="14_Zero_Trust_Defence.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 ZERO TRUST</a
+      >
+      <a
+        href="15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 19 DEF COMP</a
+      >
+      <a href="campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 20 CAMPAIGN</a
+      >
+      <a href="defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 21 DEFENSE</a
+      >
+      <a href="bibliography.html" class="bottom-nav-tab" data-phase="5"
+        >📚 22 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>

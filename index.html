@@ -1,0 +1,1031 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vibeware Educational Portal - Home</title>
+    <script src="./dependencies/assets/tailwind.min.js"></script>
+    <script src="./dependencies/assets/d3.min.js"></script>
+    <link rel="stylesheet" href="./dependencies/assets/style.css" />
+  </head>
+  <body
+    class="min-h-screen bg-[#0B0E14] text-[#E4E4E7] flex flex-col justify-between selection:bg-[#264f78] selection:text-[#4fc1ff]"
+  >
+    <!-- Top Header -->
+    <header
+      class="flex flex-col border-b border-[#30363D] bg-[#161B22] sticky top-0 z-50"
+    >
+      <div
+        class="py-5 w-full px-6 md:px-12 flex items-center justify-between gap-4"
+      >
+        <div class="flex-1 flex items-center">
+          <span
+            class="text-sm font-mono font-bold text-[#8B949E] px-4 py-1.5 bg-[#0D1117] border border-[#30363D] rounded select-none"
+          >
+            INDEX DIRECTORY
+          </span>
+        </div>
+        <!-- Logo -->
+        <a
+          href="index.html"
+          class="text-2xl md:text-3xl font-black font-mono tracking-tight text-white hover:opacity-80 transition-opacity select-none shrink-0 uppercase"
+        >
+          VIBEWARE PORTAL
+        </a>
+        <div class="flex-grow flex-1 flex items-center justify-end"></div>
+      </div>
+      <!-- Progress Bar -->
+      <div class="h-[4px] bg-[#0D1117] w-full">
+        <div
+          class="h-full bg-[#58A6FF] transition-all duration-350"
+          style="width: 100%"
+        ></div>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Space -->
+    <main
+      class="flex-grow flex items-start justify-center w-full py-12 px-4 md:px-8 overflow-y-auto"
+    >
+      <section class="slide-view w-full max-w-7xl">
+        <!-- HEADING -->
+        <div class="text-center mb-10">
+          <h1
+            class="text-3xl md:text-5xl font-black tracking-wider text-white font-mono uppercase"
+          >
+            VIBEWARE : WEAPONISATION OF AI
+          </h1>
+          <p class="text-xs text-[#8B949E] tracking-widest font-mono mt-3">
+            An In-Depth Analysis of AI-Driven Malware Generation with Reference
+            to APT36 (Transparent Tribe)
+          </p>
+        </div>
+
+        <!-- NEW GRAPH DIRECTORY INTERACTIVE VIEWPORT GRID -->
+        <div class="flex flex-col lg:flex-row gap-6 items-stretch w-full mb-12">
+          <!-- GRAPH WORKSPACE (75% width on lg) -->
+          <div
+            class="flex-grow lg:w-3/4 border border-[#30363D] bg-[#161B22] rounded-xl overflow-hidden relative flex flex-col min-h-[600px] shadow-2xl"
+          >
+            <!-- SVG Web Workspace -->
+            <div
+              id="graph-container"
+              class="w-full flex-grow relative bg-[#0D1117] min-h-[520px]"
+              style="height: 520px"
+            >
+              <!-- D3 appends SVG canvas here -->
+              <div
+                id="zoom-hint"
+                class="absolute bottom-3 left-3 bg-[#161B22]/90 border border-[#30363D] px-2.5 py-1 rounded text-[10px] text-[#8B949E] font-mono select-none pointer-events-none"
+              >
+                💡 PINCH / SCROLL TO ZOOM • DRAG CANVAS TO PAN • CLICK PHASES TO
+                TOGGLE BRANCHES
+              </div>
+            </div>
+          </div>
+
+          <!-- TELEMETRY CONSOLE PANEL (25% width on lg) -->
+          <div
+            class="lg:w-1/4 border border-[#30363D] bg-[#161B22] rounded-xl p-5 flex flex-col justify-between shadow-2xl min-h-[350px]"
+          >
+            <div>
+              <div
+                class="flex items-center gap-2 border-b border-[#30363D] pb-3 mb-4"
+              ></div>
+
+              <div id="detail-panel-empty" class="text-center py-16">
+                <div class="text-4xl mb-4 animate-pulse">📡</div>
+                <h4
+                  class="text-sm font-bold font-mono text-white mb-2 uppercase"
+                >
+                  Grounded Console Idle
+                </h4>
+                <p class="text-[11px] text-[#8B949E] font-mono leading-relaxed">
+                  Select any phase node or module capsule on the graph network
+                  to hook historical actor metrics, active code pipelines, or
+                  mitigation structures.
+                </p>
+                <p
+                  class="text-[10px] text-[#ce9178] font-mono mt-4 border border-[#ce9178]/20 bg-[#ce9178]/5 p-2 rounded"
+                >
+                  Hover over links to track telemetry.
+                </p>
+              </div>
+
+              <div id="detail-panel-active" class="hidden space-y-4">
+                <div class="flex items-start gap-3">
+                  <div
+                    id="detail-icon"
+                    class="text-3xl p-2 bg-[#0D1117] border border-[#30363D] rounded-lg shrink-0"
+                  >
+                    🧠
+                  </div>
+                  <div class="min-w-0">
+                    <span
+                      id="detail-category"
+                      class="text-[9px] font-mono font-bold text-[#4fc1ff] border border-[#007acc]/40 px-1.5 py-0.5 rounded bg-[#007acc]/10 block w-max uppercase truncate font-mono"
+                      >PHASE 01 // FOUNDATIONS</span
+                    >
+                    <h3
+                      id="detail-title"
+                      class="text-base font-black font-mono text-white uppercase mt-1.5 leading-tight truncate"
+                    >
+                      Vibeware Mindmap
+                    </h3>
+                  </div>
+                </div>
+
+                <div
+                  class="bg-[#0D1117]/80 rounded p-3 border border-[#30363D]"
+                >
+                  <h4
+                    class="text-[9px] font-mono tracking-wider text-[#8B949E] uppercase mb-1"
+                  >
+                    Target Description:
+                  </h4>
+                  <p
+                    id="detail-desc"
+                    class="text-xs text-[#d4d4d4] font-mono leading-relaxed"
+                  >
+                    Interactive central mindmap of all threat vectors tracking
+                    generative malware variables across target endpoints.
+                  </p>
+                </div>
+
+                <div id="detail-links-sec" class="pt-4">
+                  <a
+                    id="detail-link"
+                    href="#"
+                    class="w-full py-2.5 px-4 bg-[#007acc] hover:bg-[#0062a3] text-white font-mono text-xs font-bold rounded-lg flex items-center justify-center gap-2 transition-all group shadow-md uppercase cursor-pointer"
+                  >
+                    <span>Enter Module portal</span>
+                    <svg
+                      class="w-4 h-4 transform group-hover:translate-x-1 transition-transform"
+                      fill="none"
+                      stroke="currentColor"
+                      viewBox="0 0 24 24"
+                    >
+                      <path
+                        stroke-linecap="round"
+                        stroke-linejoin="round"
+                        stroke-width="2.5"
+                        d="M14 5l7 7m0 0l-7 7m7-7H3"
+                      ></path>
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Custom CSS for the elegant D3 Active Graph -->
+    <style>
+      .node-circle {
+        transition:
+          r 0.2s,
+          stroke-width 0.2s,
+          filter 0.2s;
+      }
+      .node:hover .node-circle {
+        filter: brightness(1.2)
+          drop-shadow(0 0 10px var(--hover-color, #58a6ff));
+      }
+      .link-line {
+        fill: none;
+        stroke-opacity: 0.35;
+        transition:
+          stroke-opacity 0.25s,
+          stroke-width 0.25s;
+      }
+      .link-line-active {
+        stroke-opacity: 0.8 !important;
+        stroke-width: 2.2px !important;
+      }
+      .glowing-node {
+        stroke-width: 4px !important;
+        filter: brightness(1.3)
+          drop-shadow(0 0 12px var(--hover-color, #4fc1ff)) !important;
+      }
+      .pulse-ring {
+        animation: pulseGlow 2.5s infinite;
+      }
+      @keyframes pulseGlow {
+        0% {
+          r: 18px;
+          opacity: 0.5;
+        }
+        50% {
+          r: 28px;
+          opacity: 0;
+        }
+        100% {
+          r: 18px;
+          opacity: 0;
+        }
+      }
+    </style>
+
+    <!-- Interactive D3 Collapsible Taxonomy Graph Controller -->
+    <script>
+      // Global static map dataset representing the complete 22 modules taxonomy
+      const graphData = {
+        id: "core-root",
+        name: "TAXONOMY CORE",
+        emoji: "🛡️",
+        color: "#58A6FF",
+        desc: "Sovereign directory framework mapping artificial generative threat payloads, cloud-backed command channels, and zero trust containment overlays.",
+        children: [
+          {
+            id: "phase-1",
+            phaseIndex: 1,
+            name: "Phase 1: Foundations",
+            emoji: "🧠",
+            color: "#007acc",
+            desc: "Theoretical foundations tracking generative threat variables, compiler mutations, and steganography delivery sandbox models.",
+            children: [
+              {
+                id: "mod-1",
+                name: "Vibeware Mindmap",
+                emoji: "🧠",
+                url: "dependencies/resources/genesis.html",
+                desc: "Interactive centralized diagram analyzing generative threat parameters and mitigation vectors.",
+              },
+              {
+                id: "mod-2",
+                name: "AI Tools Ecosystem",
+                emoji: "🧬",
+                url: "dependencies/resources/taxonomy.html",
+                desc: "Digital tracker mapping active connections between AI orchestrators and victim endpoints.",
+              },
+              {
+                id: "mod-3",
+                name: "Development Pipeline",
+                id: "mod-3",
+                emoji: "⚙️",
+                url: "dependencies/resources/pipeline.html",
+                desc: "Sequential translation workflow representing code conversion from operator instructions to malware binaries.",
+              },
+              {
+                id: "mod-4",
+                name: "Vibeware vs Traditional",
+                emoji: "⚖️",
+                url: "dependencies/resources/04_Vibeware_vs_Traditional_Malware.html",
+                desc: "Technical comparative matrix scoring manual analyst loop speed against AI payload release velocities.",
+              },
+              {
+                id: "mod-5",
+                name: "Steganography Delivery",
+                emoji: "🖼️",
+                url: "dependencies/resources/05_AI_Steganography_Delivery.html",
+                desc: "Subtle payload loading simulator embedding payload payloads into high entropy image frames.",
+              },
+            ],
+          },
+          {
+            id: "phase-2",
+            phaseIndex: 2,
+            name: "Phase 2: Actor Dossiers",
+            emoji: "📅",
+            color: "#9b5de5",
+            desc: "APT36 threat intelligence profiling including mobile malware structures, historical campaign timelines, and API command overlays.",
+            children: [
+              {
+                id: "mod-6",
+                name: "APT36 Timeline",
+                emoji: "📅",
+                url: "dependencies/resources/06_APT36_Timeline.html",
+                desc: "Historic catalog detailing target campaigns, geo-decoy anchors, and intelligence objectives from 2013 to present.",
+              },
+              {
+                id: "mod-7",
+                name: "Malware Arsenal",
+                emoji: "📱",
+                url: "dependencies/resources/07_APT36_Malware_Arsenal.html",
+                desc: "Interactive radar capabilities breakdown scoring signature RAT implants CrimsonRAT, ElizaRAT, and CapraRAT.",
+              },
+              {
+                id: "mod-8",
+                name: "C2 Cloud Architecture",
+                emoji: "☁️",
+                url: "dependencies/resources/08_Cloud_API_C2_Architecture.html",
+                desc: "Flow diagram depicting cover distributions and telemetry nodes using trusted SaaS Google, Slack, and Dropbox APIs.",
+              },
+              {
+                id: "mod-9",
+                name: "MITRE ATT&CK Mapping",
+                emoji: "🎯",
+                url: "dependencies/resources/09_APT36_MITRE_Mapping.html",
+                desc: "Structured indices translating threat actions directly onto standard operational security playbooks.",
+              },
+            ],
+          },
+          {
+            id: "phase-3",
+            phaseIndex: 3,
+            name: "Phase 3: Threat Dynamics",
+            emoji: "⚡",
+            color: "#ce9178",
+            desc: "AI-augmented operations tactical cycles, code attribution decay vectors, and high velocity telemetry synthesis.",
+            children: [
+              {
+                id: "mod-10",
+                name: "Augmented Kill Chain",
+                emoji: "🛡️",
+                url: "dependencies/resources/10_AI_Augmented_Kill_Chain.html",
+                desc: "Kill-chain score matrix tracking sequential defense parameters.",
+              },
+              {
+                id: "mod-11",
+                name: "Threat Taxonomy",
+                emoji: "📊",
+                url: "dependencies/resources/11_AI_Threat_Taxonomy.html",
+                desc: "Hierarchical classification tree splitting threats into social engineering, payload compile, and pipeline layers.",
+              },
+              {
+                id: "mod-12",
+                name: "Attribution Erosion",
+                emoji: "🧩",
+                url: "dependencies/resources/12_Attribution_Erosion.html",
+                desc: "Operator model detailing compile scrambles, translation switches, and token mutations obscuring forensics.",
+              },
+              {
+                id: "mod-13",
+                name: "Intelligence Cycle",
+                emoji: "🔄",
+                url: "dependencies/resources/13_Threat_Intelligence_Cycle.html",
+                desc: "Iterative feedback loop optimizing threat analysis from raw signal captures to firewalls deployment rules.",
+              },
+            ],
+          },
+          {
+            id: "phase-4",
+            phaseIndex: 4,
+            name: "Phase 4: Playgrounds",
+            emoji: "🎛️",
+            color: "#4ec9b0",
+            desc: "Interactive payload synthesis assembler cores, defensive filter bypass simulators, and signature risk speed counters.",
+            children: [
+              {
+                id: "mod-14",
+                name: "Active Assembler",
+                emoji: "🎛️",
+                url: "dependencies/resources/assembler.html",
+                desc: "Obfuscated payload generator compiling code samples dynamically over mutable headers.",
+              },
+              {
+                id: "mod-15",
+                name: "Safety Sandbox",
+                emoji: "🎯",
+                url: "dependencies/resources/sandbox.html",
+                desc: "Evasion sandbox pitting polymorphic strings against standard endpoint inspection rules.",
+              },
+              {
+                id: "mod-16",
+                name: "Signature Paradigm",
+                emoji: "⚖️",
+                url: "dependencies/resources/paradigm.html",
+                desc: "Interactive curve simulator demonstrating signature matching rates as compiler passes surge.",
+              },
+              {
+                id: "mod-17",
+                name: "Pipeline Velocity",
+                emoji: "⚡",
+                url: "dependencies/resources/velocity.html",
+                desc: "Statistical telemetry panel contrasting developer compilation periods against defensive scanning intervals.",
+              },
+            ],
+          },
+          {
+            id: "phase-5",
+            phaseIndex: 5,
+            name: "Phase 5: Safeguards",
+            emoji: "🛡️",
+            color: "#f44747",
+            desc: "Multi-layered defensive architectures, live fire wall mitigation configurations, and academic citations directories.",
+            children: [
+              {
+                id: "mod-18",
+                name: "Zero Trust Shield",
+                emoji: "🛡️",
+                url: "dependencies/resources/14_Zero_Trust_Defence.html",
+                desc: "Dynamic concentric diagram rendering defence blocks surrounding critical host repositories.",
+              },
+              {
+                id: "mod-19",
+                name: "Defensive Tradeoffs",
+                emoji: "⚡",
+                url: "dependencies/resources/15_Vibeware_Defensive_Comparison.html",
+                desc: "Technical trade analytical review comparing passive scanners against hardened sandboxed architectures.",
+              },
+              {
+                id: "mod-20",
+                name: "Campaign Telemetry",
+                emoji: "📱",
+                url: "dependencies/resources/campaigns.html",
+                desc: "Active network logs dashboard showing real-time endpoint exfiltration alerts.",
+              },
+              {
+                id: "mod-21",
+                name: "Mitigation Builder",
+                emoji: "🛠️",
+                url: "dependencies/resources/defense.html",
+                desc: "Tactical playground generating security policy rule blockages based on threat characteristics.",
+              },
+              {
+                id: "mod-22",
+                name: "References Directory",
+                emoji: "📚",
+                url: "dependencies/resources/bibliography.html",
+                desc: "Complete academic bibliography index mapping sovereign standards and research citations.",
+              },
+            ],
+          },
+        ],
+      };
+
+      // Configuration parameters for responsive canvas layout
+      const container = document.getElementById("graph-container");
+      const initialWidth = container.clientWidth || 800;
+      const initialHeight = 520;
+
+      // Append SVG container and set standard coordinate boundaries
+      const svg = d3
+        .select("#graph-container")
+        .append("svg")
+        .attr("width", "100%")
+        .attr("height", "100%")
+        .attr("viewBox", `0 0 ${initialWidth} ${initialHeight}`)
+        .style("background-color", "#0D1117")
+        .attr("class", "cursor-grab active:cursor-grabbing select-none");
+
+      // Define grid background def pattern
+      const defs = svg.append("defs");
+      const gridPattern = defs
+        .append("pattern")
+        .attr("id", "grid-dots")
+        .attr("width", 24)
+        .attr("height", 24)
+        .attr("patternUnits", "userSpaceOnUse");
+
+      gridPattern
+        .append("circle")
+        .attr("cx", 2)
+        .attr("cy", 2)
+        .attr("r", 1)
+        .attr("fill", "#30363D")
+        .attr("opacity", 0.65);
+
+      svg
+        .append("rect")
+        .attr("width", "100%")
+        .attr("height", "100%")
+        .attr("fill", "url(#grid-dots)");
+
+      // Glow filters definition
+      const filter = defs
+        .append("filter")
+        .attr("id", "glow")
+        .attr("x", "-20%")
+        .attr("y", "-20%")
+        .attr("width", "140%")
+        .attr("height", "140%");
+
+      filter
+        .append("feGaussianBlur")
+        .attr("stdDeviation", "8")
+        .attr("result", "blur");
+
+      filter.append("feMerge").html(`
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        `);
+
+      // Root zoom grouping
+      const gMain = svg.append("g").attr("class", "zoom-group");
+
+      // Set up D3 Zoom behavior
+      const zoom = d3
+        .zoom()
+        .scaleExtent([0.35, 3.5])
+        .on("zoom", (event) => {
+          gMain.attr("transform", event.transform);
+        });
+
+      svg.call(zoom);
+
+      // Bind HUD control clicks
+      d3.select("#zoom-in").on("click", () => {
+        svg.transition().duration(250).call(zoom.scaleBy, 1.25);
+      });
+
+      d3.select("#zoom-out").on("click", () => {
+        svg
+          .transition()
+          .duration(250)
+          .call(zoom.scaleBy, 1 / 1.25);
+      });
+
+      d3.select("#zoom-reset").on("click", () => {
+        svg
+          .transition()
+          .duration(400)
+          .call(
+            zoom.transform,
+            d3.zoomIdentity
+              .translate(initialWidth < 600 ? 15 : 45, 10)
+              .scale(initialWidth < 600 ? 0.72 : 0.95),
+          );
+      });
+
+      // Build hierarchical structure tree nodes
+      const rootNodeObj = d3.hierarchy(graphData, (d) => d.children);
+      rootNodeObj.x0 = initialHeight / 2;
+      rootNodeObj.y0 = 60; // Initial left origin offset
+
+      // Pre-collapse phases 2, 3, 4, 5
+      rootNodeObj.children.forEach((d) => {
+        if (d.data.phaseIndex !== 1) {
+          d._children = d.children;
+          d.children = null;
+        }
+      });
+
+      // Initial visual update pass
+      update(rootNodeObj);
+
+      // Centered view scale initialization
+      setTimeout(() => {
+        const resetBtn = document.getElementById("zoom-reset");
+        if (resetBtn) resetBtn.click();
+
+        // Auto-select Phase 1 on boot to populate panel
+        const phase1Node = rootNodeObj.children[0];
+        if (phase1Node) {
+          selectNode(phase1Node);
+        }
+      }, 100);
+
+      // Main D3 redraw render pipeline
+      function update(source) {
+        const widthVal = container.clientWidth || 800;
+        const flexDepthStep = Math.max(
+          130,
+          Math.min(220, (widthVal - 180) / 2),
+        );
+
+        // Compute new tree node layout
+        const treeLayout = d3.tree().size([initialHeight - 65, widthVal - 160]);
+        const treeData = treeLayout(rootNodeObj);
+
+        const nodes = treeData.descendants();
+        const links = treeData.links();
+
+        // Standardize horizontal depth offsets based on viewport width
+        nodes.forEach((d) => {
+          d.y = d.depth * flexDepthStep + 65;
+        });
+
+        // ------------------ NODES SEGMENT ------------------
+        const nodeSelection = gMain
+          .selectAll("g.node")
+          .data(
+            nodes,
+            (d) => d.data.id || (d.data.id = Math.random().toString()),
+          );
+
+        // Create group containers for newly spawning nodes
+        const nodeEnter = nodeSelection
+          .enter()
+          .append("g")
+          .attr("class", "node")
+          .attr("transform", (d) => `translate(${source.y0}, ${source.x0})`)
+          .on("click", (event, d) => handleNodeClick(event, d))
+          .on("mouseover", (event, d) => highlightNodeTelemetry(event, d));
+
+        // Background Pulse ring for the parent Root node
+        nodeEnter
+          .filter((d) => d.depth === 0)
+          .append("circle")
+          .attr("class", "pulse-ring")
+          .attr("r", 18)
+          .attr("fill", "none")
+          .attr("stroke", "#58A6FF")
+          .attr("stroke-width", 1.5);
+
+        // Standard base circle for nodes
+        nodeEnter
+          .append("circle")
+          .attr("class", "node-circle")
+          .attr("id", (d) => `node-circle-${d.data.id || "root"}`)
+          .attr("r", (d) => (d.depth === 0 ? 18 : d.depth === 1 ? 14 : 11))
+          .style("fill", "#0D1117")
+          .style(
+            "stroke",
+            (d) => d.data.color || (d.parent ? d.parent.data.color : "#58A6FF"),
+          )
+          .style("stroke-width", (d) => (d.depth === 0 ? 3 : 2.2))
+          .style(
+            "--hover-color",
+            (d) => d.data.color || (d.parent ? d.parent.data.color : "#58A6FF"),
+          );
+
+        // Append Node emojis in center
+        nodeEnter
+          .append("text")
+          .attr("dy", ".35em")
+          .attr("text-anchor", "middle")
+          .attr("font-size", (d) =>
+            d.depth === 0 ? "14px" : d.depth === 1 ? "12px" : "10px",
+          )
+          .style("pointer-events", "none")
+          .text((d) => d.data.emoji || "🧭");
+
+        // Rounded node text backgrounds to prevent line clipping
+        nodeEnter
+          .append("rect")
+          .attr("class", "node-text-bg")
+          .attr("rx", 3)
+          .attr("ry", 3)
+          .attr("y", -8)
+          .attr("height", 16)
+          .style("fill", "#161B22")
+          .style("stroke", "#30363D")
+          .style("stroke-width", 0.5)
+          .style("opacity", 0.8)
+          .style("pointer-events", "none");
+
+        // Text titles for nodes
+        nodeEnter
+          .append("text")
+          .attr("class", "node-label")
+          .attr("dy", ".31em")
+          .style("font-family", "'JetBrains Mono', 'Fira Code', monospace")
+          .style("font-size", (d) =>
+            d.depth === 0 ? "11px" : d.depth === 1 ? "10px" : "9.5px",
+          )
+          .style("font-weight", (d) =>
+            d.depth === 0 || d.depth === 1 ? "bold" : "normal",
+          )
+          .text((d) => d.data.name);
+
+        // Transition existing nodes to their newly computed spatial positions
+        const nodeUpdate = nodeEnter.merge(nodeSelection);
+
+        nodeUpdate
+          .transition()
+          .duration(350)
+          .ease(d3.easeCubicOut)
+          .attr("transform", (d) => `translate(${d.y}, ${d.x})`);
+
+        // Update label positions and text capsules dynamically to fit direction
+        nodeUpdate.each(function (d) {
+          const self = d3.select(this);
+          const hasKids = d.children || d._children;
+          const textNode = self.select(".node-label");
+          const bgNode = self.select(".node-text-bg");
+
+          const shiftDir = hasKids && d.depth < 2 ? -18 : 18;
+          const textAnchorVal = hasKids && d.depth < 2 ? "end" : "start";
+
+          textNode
+            .attr("dx", shiftDir)
+            .attr("text-anchor", textAnchorVal)
+            .style(
+              "fill",
+              d.children ? "#ffffff" : d.depth === 0 ? "#58A6FF" : "#8B949E",
+            );
+
+          // Calculate size of text box dynamically to sizing the background
+          try {
+            const bbox = textNode.node().getBBox();
+            bgNode
+              .attr(
+                "x",
+                shiftDir + (textAnchorVal === "end" ? -bbox.width - 5 : -4),
+              )
+              .attr("width", bbox.width + 9)
+              .style("opacity", 0.85);
+          } catch (e) {
+            bgNode.attr("width", 0);
+          }
+        });
+
+        // Handle transitioning nodes collapsing back to parent coordinates
+        const nodeExit = nodeSelection
+          .exit()
+          .transition()
+          .duration(300)
+          .ease(d3.easeCubicIn)
+          .attr("transform", (d) => `translate(${source.y}, ${source.x})`)
+          .remove();
+
+        nodeExit.select("circle").attr("r", 0);
+        nodeExit.select("text").style("fill-opacity", 0);
+
+        // ------------------ LINKS SEGMENT ------------------
+        const linkSelection = gMain
+          .selectAll("path.link-line")
+          .data(links, (d) => d.target.data.id);
+
+        // Spawn link curves emerging out of parent origins
+        linkSelection
+          .enter()
+          .insert("path", "g")
+          .attr("class", "link-line")
+          .attr("d", (d) => {
+            const o = { x: source.x0, y: source.y0 };
+            return d3
+              .linkHorizontal()
+              .x((l) => l.y)
+              .y((l) => l.x)({ source: o, target: o });
+          })
+          .style(
+            "stroke",
+            (d) => d.target.data.color || d.source.data.color || "#30363D",
+          )
+          .style("stroke-width", (d) =>
+            d.target.depth === 1 ? "1.8px" : "1.2px",
+          );
+
+        // Smooth transition links to curves
+        const linkUpdate = linkSelection.merge(linkSelection);
+        linkUpdate
+          .transition()
+          .duration(350)
+          .ease(d3.easeCubicOut)
+          .attr(
+            "d",
+            d3
+              .linkHorizontal()
+              .x((l) => l.y)
+              .y((l) => l.x),
+          )
+          .attr("class", (d) => {
+            // If the parent is expanded and the link is active
+            const parentActive =
+              d.source.children && d.source.children.includes(d.target);
+            return `link-line ${parentActive ? "link-line-active" : ""}`;
+          })
+          .style(
+            "stroke",
+            (d) => d.target.data.color || d.source.data.color || "#30363D",
+          );
+
+        // Transition exiting links to shrink back into the collapsed parent
+        linkSelection
+          .exit()
+          .transition()
+          .duration(300)
+          .ease(d3.easeCubicIn)
+          .attr("d", (d) => {
+            const o = { x: source.x, y: source.y };
+            return d3
+              .linkHorizontal()
+              .x((l) => l.y)
+              .y((l) => l.x)({ source: o, target: o });
+          })
+          .remove();
+
+        // Stash old positions for fluid upcoming transformations
+        nodes.forEach((d) => {
+          d.x0 = d.x;
+          d.y0 = d.y;
+        });
+      }
+
+      // Handle interactive node click actions
+      function handleNodeClick(event, d) {
+        event.stopPropagation();
+
+        // Deep 0: Core root clicked (no collapse, just select)
+        if (d.depth === 0) {
+          selectNode(d);
+          return;
+        }
+
+        // Deep 1: Phase node clicked, toggle accordion branch expand/collapse
+        if (d.depth === 1) {
+          if (d.children) {
+            // Collapse children branch
+            d._children = d.children;
+            d.children = null;
+          } else {
+            // Expand children branch, collapse any other sibling branches
+            rootNodeObj.children.forEach((sibling) => {
+              if (sibling !== d && sibling.children) {
+                sibling._children = sibling.children;
+                sibling.children = null;
+              }
+            });
+            d.children = d._children;
+            d._children = null;
+          }
+
+          selectNode(d);
+          update(d);
+          return;
+        }
+
+        // Deep 2: Module node clicked, immediately load and redirect to corresponding HTML portal
+        if (d.depth === 2) {
+          selectNode(d);
+
+          // Animate small loading flash on node
+          d3.select(`#node-circle-${d.data.id}`)
+            .transition()
+            .duration(150)
+            .style("fill", d.parent.data.color)
+            .transition()
+            .duration(150)
+            .style("fill", "#0D1117");
+
+          setTimeout(() => {
+            if (d.data.url) {
+              window.location.href = d.data.url;
+            }
+          }, 400);
+        }
+      }
+
+      // Hover triggers instant dynamic context feeding in sidebar panel
+      function highlightNodeTelemetry(event, d) {
+        selectNode(d);
+      }
+
+      // Update the right HUD module telemetry selection panel dynamically
+      function selectNode(d) {
+        // Toggle selected styling classes across all graph circles
+        svg.selectAll(".node-circle").classed("glowing-node", false);
+        d3.select(`#node-circle-${d.data.id || "root"}`).classed(
+          "glowing-node",
+          true,
+        );
+
+        const emptyPanel = document.getElementById("detail-panel-empty");
+        const activePanel = document.getElementById("detail-panel-active");
+        if (!emptyPanel || !activePanel) return;
+
+        emptyPanel.classList.add("hidden");
+        activePanel.classList.remove("hidden");
+
+        // Populate contextual attributes inside the DOM
+        document.getElementById("detail-icon").innerText = d.data.emoji || "🧭";
+        document.getElementById("detail-title").innerText = d.data.name;
+        document.getElementById("detail-desc").innerText =
+          d.data.desc ||
+          d.data.description ||
+          "Grounded analysis covering generative mutation vectors.";
+
+        const detailLinkSec = document.getElementById("detail-links-sec");
+        const detailLink = document.getElementById("detail-link");
+        const detailCategory = document.getElementById("detail-category");
+
+        // Style category pills depending on parent color overlays
+        if (d.depth === 2) {
+          detailLinkSec.classList.remove("hidden");
+          detailLink.setAttribute("href", d.data.url || "#");
+
+          const parentName = d.parent ? d.parent.data.name : "TAXONOMY CLASS";
+          const parentColor = d.parent ? d.parent.data.color : "#4fc1ff";
+
+          detailCategory.innerText = parentName;
+          detailCategory.style.color = parentColor;
+          detailCategory.style.borderColor = parentColor + "38";
+          detailCategory.style.backgroundColor = parentColor + "14";
+        } else if (d.depth === 1) {
+          detailLinkSec.classList.add("hidden");
+
+          detailCategory.innerText = "SOVEREIGN INTEL PHASE";
+          detailCategory.style.color = d.data.color || "#ce9178";
+          detailCategory.style.borderColor = (d.data.color || "#ce9178") + "38";
+          detailCategory.style.backgroundColor =
+            (d.data.color || "#ce9178") + "14";
+        } else {
+          // Root level
+          detailLinkSec.classList.add("hidden");
+          detailCategory.innerText = "PORTAL ROOT CORE";
+          detailCategory.style.color = "#58A6FF";
+          detailCategory.style.borderColor = "#58A6FF38";
+          detailCategory.style.backgroundColor = "#58A6FF14";
+        }
+      }
+
+      // Handle dynamic window resizing behavior nicely
+      let resizeTimer;
+      window.addEventListener("resize", () => {
+        clearTimeout(resizeTimer);
+        resizeTimer = setTimeout(() => {
+          update(rootNodeObj);
+        }, 150);
+      });
+    </script>
+    <script src="./dependencies/assets/ai-analyst.js"></script>
+
+    <nav
+      class="bottom-nav-bar flex overflow-x-auto items-stretch sticky bottom-0 z-40"
+      role="navigation"
+      aria-label="Slide navigation"
+    >
+      <a href="index.html" class="bottom-nav-tab active">🏠 INDEX</a>
+      <a href="dependencies/resources/genesis.html" class="bottom-nav-tab" data-phase="1"
+        >🧠 01 MINDMAP</a
+      >
+      <a href="dependencies/resources/taxonomy.html" class="bottom-nav-tab" data-phase="1"
+        >🧬 02 ECOSYSTEM</a
+      >
+      <a href="dependencies/resources/pipeline.html" class="bottom-nav-tab" data-phase="1"
+        >⚙️ 03 PIPELINE</a
+      >
+      <a
+        href="dependencies/resources/04_Vibeware_vs_Traditional_Malware.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >⚖️ 04 VS TRAD</a
+      >
+      <a
+        href="dependencies/resources/05_AI_Steganography_Delivery.html"
+        class="bottom-nav-tab"
+        data-phase="1"
+        >🖼️ 05 STEG DELIVERY</a
+      >
+      <a
+        href="dependencies/resources/06_APT36_Timeline.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📅 06 TIMELINE</a
+      >
+      <a
+        href="dependencies/resources/07_APT36_Malware_Arsenal.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >📱 07 ARSENAL</a
+      >
+      <a
+        href="dependencies/resources/08_Cloud_API_C2_Architecture.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >☁️ 08 C2 ARCH</a
+      >
+      <a
+        href="dependencies/resources/09_APT36_MITRE_Mapping.html"
+        class="bottom-nav-tab"
+        data-phase="2"
+        >🎯 09 MITRE</a
+      >
+      <a
+        href="dependencies/resources/10_AI_Augmented_Kill_Chain.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🛡️ 10 KILL CHAIN</a
+      >
+      <a
+        href="dependencies/resources/11_AI_Threat_Taxonomy.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >📊 11 TAXONOMY</a
+      >
+      <a
+        href="dependencies/resources/12_Attribution_Erosion.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🧩 12 EROSION</a
+      >
+      <a
+        href="dependencies/resources/13_Threat_Intelligence_Cycle.html"
+        class="bottom-nav-tab"
+        data-phase="3"
+        >🔄 13 INTEL CYCLE</a
+      >
+      <a href="dependencies/resources/paradigm.html" class="bottom-nav-tab" data-phase="4"
+        >⚖️ 14 PARADIGM</a
+      >
+      <a
+        href="dependencies/resources/14_Zero_Trust_Defence.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >🛡️ 15 ZERO TRUST</a
+      >
+      <a
+        href="dependencies/resources/15_Vibeware_Defensive_Comparison.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >⚡ 16 DEF COMP</a
+      >
+      <a href="dependencies/resources/campaigns.html" class="bottom-nav-tab" data-phase="5"
+        >📱 17 CAMPAIGN</a
+      >
+      <a href="dependencies/resources/defense.html" class="bottom-nav-tab" data-phase="5"
+        >🛡️ 18 DEFENSE</a
+      >
+      <a
+        href="dependencies/resources/bibliography.html"
+        class="bottom-nav-tab"
+        data-phase="5"
+        >📚 19 REFERENCES</a
+      >
+    </nav>
+  </body>
+</html>
